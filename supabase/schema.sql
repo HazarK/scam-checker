@@ -17,3 +17,5 @@ create index if not exists url_checks_domain_idx on public.url_checks (domain);
 create index if not exists url_checks_rating_idx on public.url_checks (rating, last_reviewed_at desc);
 -- Only the server (service key) reads and writes; no public access.
 alter table public.url_checks enable row level security;
+-- Newer Supabase projects don't grant table access automatically.
+grant select, insert, update on public.url_checks to service_role;
