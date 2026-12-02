@@ -24,7 +24,7 @@ export default function Results() {
       ) : (
         <>
           <p className="lead">
-            {data.datasetSize} labelled messages and links (half scams, half normal), English and German. Each setup gets the same
+            {data.datasetSize} labelled messages and links (70 scams, 57 normal), English and German. Each setup gets the same
             automatic checks; only the deciding step differs. Run on {new Date(data.generatedAt).toLocaleString("en-GB")}.
           </p>
           <div style={{ overflowX: "auto" }}>

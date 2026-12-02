@@ -17,7 +17,7 @@ const only = args.includes("--only") ? args[args.indexOf("--only") + 1].split(",
 const limit = args.includes("--limit") ? Number(args[args.indexOf("--limit") + 1]) : Infinity;
 
 const dataset: Case[] = JSON.parse(readFileSync(join(__dirname, "dataset.json"), "utf8")).slice(0, limit);
-const setups: SetupId[] = (["rules", "nebius-small", "nebius-large", "openai"] as SetupId[]).filter(
+const setups: SetupId[] = (["rules", "nebius-small", "nebius-large", "openai", "openai-legacy"] as SetupId[]).filter(
   (s) => (!only || only.includes(s)) && (s === "rules" || isConfigured(s as ProviderId)),
 );
 
