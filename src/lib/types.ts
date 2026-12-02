@@ -11,6 +11,8 @@ export interface Verdict {
   latencyMs?: number;
   checkedAt?: string;
   readText?: string; // screenshot checks: the text we read from the picture
+  questions?: { id: string; text: string }[]; // unsure results: up to 3 yes/no follow-up questions
+  before?: Rating; // after follow-up answers: the rating before them
 }
 
 export const HEADLINES: Record<Rating, string> = {

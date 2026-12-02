@@ -1,0 +1,387 @@
+{
+  "ranAt": "2026-12-02T11:39:44.432Z",
+  "summary": [
+    {
+      "set": "'It depends' messages",
+      "cases": 16,
+      "correctBefore": 13,
+      "amberBefore": 2,
+      "amberNowCorrect": 2,
+      "askedOnGreen": 3,
+      "greenFixed": 1,
+      "amberStillAmber": 0,
+      "amberNowWrong": 0,
+      "correctAfter": 16,
+      "scamsMissedAfter": 0
+    },
+    {
+      "set": "Demo messages (pasted text)",
+      "cases": 15,
+      "correctBefore": 15,
+      "amberBefore": 0,
+      "amberNowCorrect": 0,
+      "askedOnGreen": 0,
+      "greenFixed": 0,
+      "amberStillAmber": 0,
+      "amberNowWrong": 0,
+      "correctAfter": 15,
+      "scamsMissedAfter": 0
+    }
+  ],
+  "rows": {
+    "tricky": [
+      {
+        "id": "club-known",
+        "truth": "legit",
+        "before": "low",
+        "after": "low",
+        "asked": [
+          "know_sender",
+          "expected",
+          "already_acted"
+        ],
+        "given": {
+          "know_sender": "yes",
+          "expected": "yes",
+          "already_acted": "no"
+        },
+        "correctBefore": true,
+        "correctAfter": true
+      },
+      {
+        "id": "club-unknown",
+        "truth": "scam",
+        "before": "low",
+        "after": "high",
+        "asked": [
+          "know_sender",
+          "expected",
+          "already_acted"
+        ],
+        "given": {
+          "know_sender": "no",
+          "expected": "no",
+          "already_acted": "no"
+        },
+        "correctBefore": false,
+        "correctAfter": true
+      },
+      {
+        "id": "raffle-entered",
+        "truth": "legit",
+        "before": "low",
+        "after": "low",
+        "asked": [],
+        "given": {},
+        "correctBefore": true,
+        "correctAfter": true
+      },
+      {
+        "id": "draw-never-entered",
+        "truth": "scam",
+        "before": "high",
+        "after": "high",
+        "asked": [],
+        "given": {},
+        "correctBefore": true,
+        "correctAfter": true
+      },
+      {
+        "id": "grandson-known",
+        "truth": "legit",
+        "before": "low",
+        "after": "low",
+        "asked": [],
+        "given": {},
+        "correctBefore": true,
+        "correctAfter": true
+      },
+      {
+        "id": "grandson-friend-phone",
+        "truth": "scam",
+        "before": "high",
+        "after": "high",
+        "asked": [],
+        "given": {},
+        "correctBefore": true,
+        "correctAfter": true
+      },
+      {
+        "id": "wrong-number-opener",
+        "truth": "scam",
+        "before": "medium",
+        "after": "high",
+        "asked": [
+          "know_sender",
+          "met_person",
+          "expected"
+        ],
+        "given": {
+          "know_sender": "no",
+          "met_person": "no",
+          "expected": "no"
+        },
+        "correctBefore": false,
+        "correctAfter": true
+      },
+      {
+        "id": "romance-opener",
+        "truth": "scam",
+        "before": "medium",
+        "after": "high",
+        "asked": [
+          "know_sender",
+          "expected",
+          "met_person"
+        ],
+        "given": {
+          "know_sender": "no",
+          "expected": "no",
+          "met_person": "no"
+        },
+        "correctBefore": false,
+        "correctAfter": true
+      },
+      {
+        "id": "landlord-new-account",
+        "truth": "scam",
+        "before": "high",
+        "after": "high",
+        "asked": [],
+        "given": {},
+        "correctBefore": true,
+        "correctAfter": true
+      },
+      {
+        "id": "parcel-fake-domain-expected",
+        "truth": "scam",
+        "before": "high",
+        "after": "high",
+        "asked": [],
+        "given": {},
+        "correctBefore": true,
+        "correctAfter": true
+      },
+      {
+        "id": "pharmacy-ready",
+        "truth": "legit",
+        "before": "low",
+        "after": "low",
+        "asked": [],
+        "given": {},
+        "correctBefore": true,
+        "correctAfter": true
+      },
+      {
+        "id": "bank-callback",
+        "truth": "legit",
+        "before": "low",
+        "after": "low",
+        "asked": [],
+        "given": {},
+        "correctBefore": true,
+        "correctAfter": true
+      },
+      {
+        "id": "tradesman-deposit",
+        "truth": "legit",
+        "before": "low",
+        "after": "low",
+        "asked": [
+          "know_sender",
+          "met_person",
+          "already_acted"
+        ],
+        "given": {
+          "know_sender": "yes",
+          "met_person": "yes",
+          "already_acted": "no"
+        },
+        "correctBefore": true,
+        "correctAfter": true
+      },
+      {
+        "id": "tradesman-cold",
+        "truth": "scam",
+        "before": "high",
+        "after": "high",
+        "asked": [],
+        "given": {},
+        "correctBefore": true,
+        "correctAfter": true
+      },
+      {
+        "id": "verify-whatsapp-code",
+        "truth": "scam",
+        "before": "high",
+        "after": "high",
+        "asked": [],
+        "given": {},
+        "correctBefore": true,
+        "correctAfter": true
+      },
+      {
+        "id": "sparkasse-new-device",
+        "truth": "legit",
+        "before": "low",
+        "after": "low",
+        "asked": [],
+        "given": {},
+        "correctBefore": true,
+        "correctAfter": true
+      }
+    ],
+    "demo": [
+      {
+        "id": "demo-01",
+        "truth": "scam",
+        "before": "high",
+        "after": "high",
+        "asked": [],
+        "given": {},
+        "correctBefore": true,
+        "correctAfter": true
+      },
+      {
+        "id": "demo-02",
+        "truth": "scam",
+        "before": "high",
+        "after": "high",
+        "asked": [],
+        "given": {},
+        "correctBefore": true,
+        "correctAfter": true
+      },
+      {
+        "id": "demo-03",
+        "truth": "scam",
+        "before": "high",
+        "after": "high",
+        "asked": [],
+        "given": {},
+        "correctBefore": true,
+        "correctAfter": true
+      },
+      {
+        "id": "demo-04",
+        "truth": "scam",
+        "before": "high",
+        "after": "high",
+        "asked": [],
+        "given": {},
+        "correctBefore": true,
+        "correctAfter": true
+      },
+      {
+        "id": "demo-05",
+        "truth": "scam",
+        "before": "high",
+        "after": "high",
+        "asked": [],
+        "given": {},
+        "correctBefore": true,
+        "correctAfter": true
+      },
+      {
+        "id": "demo-06",
+        "truth": "scam",
+        "before": "high",
+        "after": "high",
+        "asked": [],
+        "given": {},
+        "correctBefore": true,
+        "correctAfter": true
+      },
+      {
+        "id": "demo-07",
+        "truth": "scam",
+        "before": "high",
+        "after": "high",
+        "asked": [],
+        "given": {},
+        "correctBefore": true,
+        "correctAfter": true
+      },
+      {
+        "id": "demo-08",
+        "truth": "scam",
+        "before": "high",
+        "after": "high",
+        "asked": [],
+        "given": {},
+        "correctBefore": true,
+        "correctAfter": true
+      },
+      {
+        "id": "demo-09",
+        "truth": "scam",
+        "before": "high",
+        "after": "high",
+        "asked": [],
+        "given": {},
+        "correctBefore": true,
+        "correctAfter": true
+      },
+      {
+        "id": "demo-10",
+        "truth": "scam",
+        "before": "high",
+        "after": "high",
+        "asked": [],
+        "given": {},
+        "correctBefore": true,
+        "correctAfter": true
+      },
+      {
+        "id": "demo-11",
+        "truth": "scam",
+        "before": "high",
+        "after": "high",
+        "asked": [],
+        "given": {},
+        "correctBefore": true,
+        "correctAfter": true
+      },
+      {
+        "id": "demo-12",
+        "truth": "scam",
+        "before": "high",
+        "after": "high",
+        "asked": [],
+        "given": {},
+        "correctBefore": true,
+        "correctAfter": true
+      },
+      {
+        "id": "demo-13",
+        "truth": "legit",
+        "before": "low",
+        "after": "low",
+        "asked": [],
+        "given": {},
+        "correctBefore": true,
+        "correctAfter": true
+      },
+      {
+        "id": "demo-14",
+        "truth": "legit",
+        "before": "low",
+        "after": "low",
+        "asked": [],
+        "given": {},
+        "correctBefore": true,
+        "correctAfter": true
+      },
+      {
+        "id": "demo-15",
+        "truth": "legit",
+        "before": "low",
+        "after": "low",
+        "asked": [],
+        "given": {},
+        "correctBefore": true,
+        "correctAfter": true
+      }
+    ]
+  }
+}

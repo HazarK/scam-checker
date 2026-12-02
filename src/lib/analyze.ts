@@ -4,6 +4,7 @@ import { buildUserPrompt, callModel, isConfigured, type ProviderId } from "./llm
 import { maskPersonalData } from "./mask";
 import { getCached, saveVerdict } from "./db";
 import { HEADLINES, type Verdict } from "./types";
+import { pickQuestions, shouldAsk } from "./followup";
 
 const PRIMARY: ProviderId = (process.env.PRIMARY_PROVIDER as ProviderId) || "nebius-large";
 
@@ -40,7 +41,10 @@ export async function analyzeMessage(input: string): Promise<Verdict> {
   const onlyLink = links.length === 1 && input.trim().split(/\s+/).length === 1;
   if (onlyLink) {
     const cached = await getCached(links[0].url);
-    if (cached) return { ...cached, latencyMs: Date.now() - t0 };
+    if (cached) {
+      const questions = cached.rating === "medium" ? await pickQuestions(input, []) : undefined;
+      return { ...cached, questions, latencyMs: Date.now() - t0 };
+    }
   }
   const report = await collectSignals(input);
   const key = report.links[0];
@@ -50,6 +54,8 @@ export async function analyzeMessage(input: string): Promise<Verdict> {
     mode: "message",
   });
   if (key) await saveVerdict(key.url, key.registered, v);
+  // Unsure? Offer up to 3 yes/no questions that could settle it (not stored in the cache).
+  if (shouldAsk(v.rating, input)) v.questions = await pickQuestions(input, report.signals);
   return { ...v, checkedAt: new Date().toISOString(), latencyMs: Date.now() - t0 };
 }
 

@@ -24,6 +24,8 @@ const HANGUP_REASON: Record<string, string> = {
   remote: "Real companies never call you to install an app or get into your computer.",
 };
 
+const LABEL = { high: "very likely a scam", medium: "be careful", low: "no warning signs" } as const;
+
 const COLORS = {
   high: { bg: "var(--red-bg)", fg: "var(--red)", icon: "⛔" },
   medium: { bg: "var(--amber-bg)", fg: "var(--amber)", icon: "⚠️" },
@@ -40,6 +42,11 @@ export default function Home() {
   const [error, setError] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
   const [reading, setReading] = useState(false);
+  // Follow-up questions for unsure (amber) results.
+  const [checked, setChecked] = useState("");
+  const [fIndex, setFIndex] = useState(0);
+  const [fAnswers, setFAnswers] = useState<Record<string, string>>({});
+  const [fState, setFState] = useState<"ask" | "checking" | "done" | "skipped">("ask");
 
   function reset() {
     window.speechSynthesis?.cancel();
@@ -50,9 +57,45 @@ export default function Home() {
     setNote("");
     setVerdict(null);
     setError("");
+    resetFollowUp();
   }
 
-  async function post(url: string, body: unknown) {
+  function resetFollowUp() {
+    setFIndex(0);
+    setFAnswers({});
+    setFState("ask");
+  }
+
+  async function followUp(a: "yes" | "no" | "unknown") {
+    if (!verdict?.questions) return;
+    const q = verdict.questions[fIndex];
+    const next = { ...fAnswers, [q.id]: a };
+    setFAnswers(next);
+    if (fIndex + 1 < verdict.questions.length) {
+      setFIndex(fIndex + 1);
+      return;
+    }
+    if (Object.values(next).every((x) => x === "unknown")) {
+      setFState("skipped");
+      return;
+    }
+    setFState("checking");
+    try {
+      const r = await fetch("/api/refine", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ input: checked, answers: next, before: verdict.rating }),
+      });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error);
+      setVerdict({ ...j, readText: verdict.readText });
+      setFState("done");
+    } catch {
+      setFState("skipped");
+    }
+  }
+
+  async function post(url: string, body: { input?: string } & Record<string, unknown>) {
     setReading(url.includes("image"));
     setScreen("loading");
     setError("");
@@ -61,6 +104,8 @@ export default function Home() {
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || "Something went wrong.");
       setVerdict(j);
+      setChecked(j.readText || body.input || "");
+      resetFollowUp();
       setScreen("result");
     } catch (e) {
       setError((e as Error).message || "Something went wrong. Please try again.");
@@ -273,6 +318,12 @@ export default function Home() {
 
       {screen === "result" && verdict && (
         <section className="stack">
+          {verdict.before && verdict.before !== verdict.rating && fState === "done" && (
+            <p className="changed">Thanks. Your answers changed the result from “{LABEL[verdict.before]}” to “{LABEL[verdict.rating]}”.</p>
+          )}
+          {verdict.before && verdict.before === verdict.rating && fState === "done" && (
+            <p className="changed">Thanks. We checked again with your answers.</p>
+          )}
           <div className="card" style={{ background: COLORS[verdict.rating].bg, borderColor: COLORS[verdict.rating].fg }}>
             <div className="verdict" style={{ color: COLORS[verdict.rating].fg }}>
               <span className="icon">{COLORS[verdict.rating].icon}</span>
@@ -285,6 +336,26 @@ export default function Home() {
               </>
             )}
           </div>
+          {verdict.questions && verdict.questions.length > 0 && fState === "ask" && (
+            <div className="card ask" aria-live="polite">
+              <p className="step">Help us be sure · Question {fIndex + 1} of {verdict.questions.length}</p>
+              <h2 className="ask-q">{verdict.questions[fIndex].text}</h2>
+              <div className="row">
+                <button className="big answer" onClick={() => followUp("yes")}>Yes</button>
+                <button className="big answer" onClick={() => followUp("no")}>No</button>
+              </div>
+              <div className="ask-more">
+                <button className="link" onClick={() => followUp("unknown")}>I don&apos;t know</button>
+                <button className="link" onClick={() => setFState("skipped")}>Skip the questions</button>
+              </div>
+            </div>
+          )}
+          {fState === "checking" && (
+            <div className="card ask center-row">
+              <div className="spinner small" aria-hidden />
+              <span>Checking again with your answers…</span>
+            </div>
+          )}
           {verdict.readText && (
             <details className="card read">
               <summary>What we read from your picture</summary>
