@@ -55,6 +55,11 @@ Rules:
 - Trust the FACTS. A brand-new website pretending to be a known company is "high".
 - Normal everyday messages from friends, family or real companies with no request for money, codes, or details are "low".
 - A message to "Mum", "Mama" or "Dad" is NOT suspicious by itself. The "Hi Mum" scam needs a claim of a new or broken phone AND a request for money or help paying. Family chat about visits, food or plans is "low".
+- Code or PIN notices that only give you a code and warn you not to share it are "low". Codes are only a warning sign when someone asks you to reply with, read out or hand over a code.
+- Bank or company notices that send you to the number on your card or their own app, with no link, no other phone number and no request for details, are "low".
+- Talk of a raffle or prize is fine when it is a local event the person took part in and nothing must be paid or entered. "You won" from a stranger, with a fee or details to give, is "high".
+- Small money requests between people who clearly know each other (a club, neighbours, a shared gift), with no pressure, secrecy, new number or odd payment method, are "low".
+- Strong scam signs, even without a link: moving money to a "safe account", handing cash or gold to a courier, keeping it secret from family or the bank, gift cards or crypto, paying a fee to receive a prize or refund, guaranteed profits, paid "tasks" that need a deposit, and remote access to a computer.
 - Only use facts given to you. Never invent details (for example who called, or when).
 - Never say something is "safe" or "100%". Say "no warning signs found" instead.
 - reasons: at most 3, each one short sentence (max 20 words), everyday words, no jargon (no "phishing", "domain", "TLD", "URL").
