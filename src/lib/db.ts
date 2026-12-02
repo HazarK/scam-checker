@@ -83,6 +83,6 @@ export async function dbHealth(): Promise<{ configured: boolean; keyType?: strin
   const keyType = key.startsWith("sb_secret_") ? "secret" : key.startsWith("sb_publishable_") ? "publishable" : key ? "other" : undefined;
   const c = db();
   if (!c) return { configured: false, keyType };
-  const { error } = await c.from("url_checks").select("url", { count: "exact", head: true });
-  return { configured: true, keyType, ok: !error, error: error ? `${error.code ?? ""} ${error.message}`.trim() : undefined };
+  const { error, status } = await c.from("url_checks").select("url").limit(1);
+  return { configured: true, keyType, ok: !error, error: error ? `${status} ${error.code ?? ""} ${error.message} ${error.hint ?? ""}`.trim() : undefined };
 }
