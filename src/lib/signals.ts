@@ -166,15 +166,31 @@ const TACTICS: { id: string; re: RegExp; text: string; severity: Severity }[] = 
   { id: "verify", re: /\b(verify|confirm your|update your (details|payment|information)|best[äa]tigen sie|verifizieren|daten aktualisieren)\b/i, text: "It asks you to 'confirm' or 'update' your details. Banks and shops do not ask for this by message.", severity: "medium" },
   { id: "small_fee", re: /(\b(customs|delivery|redelivery|shipping) fee\b|\bzollgeb[üu]hr|\bversandgeb[üu]hr|\bnachporto|\bpay (only )?[€$£]\s?\d|[€$£]\s?[0-4][.,]\d\d\b)/i, text: "It asks for a small payment. Scammers use a tiny fee to get your card details.", severity: "strong" },
   { id: "gift_crypto", re: /\b(gift ?cards?|itunes card|google play card|amazon card|steam card|bitcoin|crypto|usdt|gutschein(karte)?|paysafecard)\b/i, text: "It mentions gift cards or crypto. No real company or authority asks to be paid this way.", severity: "strong" },
-  { id: "family", re: /\b(new (phone )?number|neue (handy)?nummer|my (old )?phone (broke|is broken|fell)|(mein )?handy (ist )?kaputt)\b/i, text: "It claims to be a family member with a new number. This is the 'Hi Mum' scam.", severity: "strong" },
-  { id: "prize", re: /\b(you('ve| have)? won|winner|lottery|prize|claim your reward|gewonnen|gewinnspiel|gewinner)\b/i, text: "It says you won something you never entered. That is almost always a scam.", severity: "strong" },
-  { id: "codes", re: /\b(tan|pin|one[- ]time (code|password)|otp|verification code|sms[- ]code|best[äa]tigungscode)\b/i, text: "It mentions a code or PIN. Never share codes sent to your phone with anyone.", severity: "strong" },
+  { id: "family", re: /(\bnew (phone )?number\b|\bneue (handy)?nummer\b|\bmy (old )?phone (broke|is broken|fell|got stolen|was stolen|died)|\b(lost|dropped|broke) my phone\b|\b(a )?(mate|friend)'?s phone\b|\bhandy (ist )?(kaputt|ins wasser gefallen|gestohlen|weg)\b|\bvom handy (einer|eines|meiner|meines) (freundin|freundes)\b)/i, text: "It claims to be a family member with a new number or someone else's phone. This is the 'Hi Mum' scam.", severity: "strong" },
+  { id: "prize", re: /(\byou('ve| have)? (won|been selected)\b|\byou are (a|the|our) winner\b|\blottery\b|\bclaim your (prize|reward)\b|\bgewonnen\b|\bgewinnspiel|\bverlosung\b|\bwurden (als \w+ )?ausgew[äa]hlt\b)/i, text: "It says you won something or were 'selected'. Prizes you never entered for are almost always a scam.", severity: "strong" },
+  { id: "codes", re: /\b((push|photo|sms|mobile|chip)?tan|pin|one[- ]time (code|password)|otp|verification code|sms[- ]code|best[äa]tigungscode)\b/i, text: "It mentions a code or PIN. Never share codes sent to your phone with anyone.", severity: "strong" },
   { id: "secrecy", re: /\b(don'?t tell|keep (this|it) (secret|confidential)|sagen sie niemandem|geheim halten)\b/i, text: "It asks you to keep it secret. Scammers want to stop you from asking someone.", severity: "strong" },
+  { id: "safe_account", re: /(\bsafe(ty)? account\b|\bsecure (holding )?account\b|\bsicherheitskonto\b|\bsicheres konto\b|\bsichere(n)? verwahrung\b|\bzur sicherheit ab\b|\bfor safekeeping\b|\b(hand|give) (them|it) to (our|a) courier\b|\bholt? .{0,40}(bargeld|schmuck|gold|geld) .{0,30}ab\b|\bwir holen\b)/i, text: "It asks you to move or hand over your money 'for safety'. Real banks and police never do this.", severity: "strong" },
+  { id: "unusual_payment", re: /\b(western union|moneygram|vorkasse|cash courier|bargeld abheben|withdraw your savings in cash)\b/i, text: "It asks for payment in a way that can't be taken back.", severity: "strong" },
+  { id: "easy_money", re: /(\bguaranteed (returns?|profit)|\bgarantierte? (rendite|gewinne?)|\b(no|ohne) risi(k|c)o?\b|\bdouble your (money|savings)\b|\bearn (up to )?[€$£]?\s?\d[\d,.]*\s?(-|–|to)?\s?[€$£]?\d*[\d,.]*\s?(eur|€|\$|£)?\s?(per|a|every)? ?(day|daily|week)\b|\b\d+\s?(-|–|bis)\s?\d+\s?(€|eur)\s?(am|pro) tag\b|\b(bis zu )?[\d.,]+\s?€ t[äa]glich\b)/i, text: "It promises easy or guaranteed money. Real jobs and investments never guarantee big profits.", severity: "strong" },
+  { id: "authority_threat", re: /\b(arrest warrant|haftbefehl|you will be arrested|festnahme|pf[äa]ndung|schufa-eintrag|kaution)\b/i, text: "It threatens you with police, arrest or debt collectors to scare you into paying.", severity: "medium" },
   { id: "remote_access", re: /\b(anydesk|teamviewer|remote access|quick ?support|fernzugriff|fernwartung)\b/i, text: "It asks you to install remote-control software. This lets a stranger control your device.", severity: "strong" },
 ];
 
+// A real one-time-code or PIN notice tells you the code and warns you not to share it.
+// Only treat codes as a strong warning when the message asks you to hand one over.
+const ASKS_FOR_CODE = /\b(reply with|send (us|me)( the| your)? (code|pin)|tell (us|me|our \w+)( the)? code|read (out|us)|give (us|me)( the)? code|enter (the|your) (code|pin|tan) (on|at|here)|nennen sie|teilen sie .{0,30}mit|geben sie .{0,30}(code|tan|pin) (an|durch)|schicken sie .{0,20}(code|tan|pin)|antworten sie mit)\b/i;
+const DONT_SHARE = /\b(never share|don'?t share|do not share|never ask (you )?for|niemals weiter|nicht weiter|niemandem weiter|in einem separaten brief|will never ask)\b/i;
+
 export function textSignals(text: string): Signal[] {
-  return TACTICS.filter((t) => t.re.test(text)).map((t) => ({ id: t.id, severity: t.severity, text: t.text }));
+  const out: Signal[] = TACTICS.filter((t) => t.re.test(text)).map((t) => ({ id: t.id, severity: t.severity, text: t.text }));
+  const i = out.findIndex((s) => s.id === "codes");
+  if (i >= 0 && !ASKS_FOR_CODE.test(text)) {
+    out[i] = DONT_SHARE.test(text)
+      ? { id: "code_notice", severity: "good", text: "It only tells you a code or PIN and warns you not to share it. Real code messages look like this." }
+      : { id: "codes", severity: "weak", text: "It mentions a code or PIN. Never share codes sent to your phone with anyone." };
+  }
+  return out;
 }
 
 export function linkSignals(links: LinkInfo[]): Signal[] {
