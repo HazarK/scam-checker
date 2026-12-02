@@ -49,3 +49,6 @@ th, td { text-align: left; padding: 10px 8px; border-bottom: 2px solid var(--lin
 .alarm .verdict { color: var(--red); font-size: 40px; }
 .alarm-why { margin: 12px 0 0; font-weight: 600; }
 .say-line { font-size: 26px; font-weight: 700; margin: 0; }
+.or { text-align: center; color: var(--muted); margin: 0; font-weight: 600; }
+.read summary { cursor: pointer; font-weight: 700; }
+.read p { white-space: pre-wrap; margin: 12px 0 0; font-size: 19px; color: var(--muted); }
