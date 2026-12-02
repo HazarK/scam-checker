@@ -20,21 +20,22 @@ npm install && npm run dev
 Supabase: run `supabase/schema.sql` in the SQL editor once.
 
 ## Eval (measurable model advantage)
-`eval/dataset.json`: 60 hand-written cases (30 scam, 30 normal, EN + DE) modelled on common scam patterns.
+`eval/dataset.json`: 127 hand-written cases (70 scam, 57 normal, EN + DE) modelled on common scam patterns, including the 15 demo samples.
 ```
 npx tsx eval/run.ts                 # all configured setups
 npx tsx eval/run.ts --only rules    # baseline only
 ```
-Writes `eval/results.json`, shown at `/results`. Setups: rules only, small open model, large open model, OpenAI.
-Prices per 1M tokens are env-configurable in `src/lib/llm.ts`; check them against the providers' pricing pages before the pitch.
-Results on 60 cases (2 Dec 2026; prices per Nebius standard tier as listed 17 Nov 2026, gpt-4o-mini list price):
+Writes `eval/results.json`, shown at `/results`. Setups: rules only, small open model, large open model, OpenAI current, OpenAI deprecated.
+Prices per 1M tokens are env-configurable in `src/lib/llm.ts`.
+Results on 127 cases (2 Dec 2026; Nebius and OpenAI list prices checked 2 Dec 2026):
 
 | Setup | Accuracy | Scams caught | False alarms | Median latency | Cost per 1,000 checks |
 |---|---|---|---|---|---|
-| Rules only | 86.7% | 80% | 6.7% | 0 ms | $0 |
-| Qwen3-30B-A3B-Instruct (Nebius) | 95% | 96.7% | 6.7% | 1.5 s | $0.07 |
-| MiniMax-M3.1-Flash (Nebius) | 95-96.7% | 100% | 6.7-10% | 1.0-1.1 s | $0.13-0.16 |
-| gpt-4o-mini (OpenAI) | 96.7% | 100% | 6.7% | 1.6 s | $0.11 |
+| Rules only | 92.1% | 85.7% | 0% | 0 s | $0 |
+| Qwen3-30B-A3B-Instruct (Nebius) | 99.2% | 98.6% | 0% | 1.7 s | $0.12 |
+| MiniMax-M3.1-Flash (Nebius) | 100% | 100% | 0% | 1.1 s | $0.22 |
+| gpt-5.4-mini (OpenAI, current) | 99.2% | 98.6% | 0% | 1.4 s | $1.07 |
+| gpt-4o-mini (OpenAI, deprecated) | 99.2% | 98.6% | 0% | 1.6 s | $0.16 |
 
 Run with `NODE_USE_ENV_PROXY=1` behind a proxy.
 

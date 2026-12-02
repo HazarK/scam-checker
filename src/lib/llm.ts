@@ -5,7 +5,7 @@ import type { Rating } from "./types";
 // Trim stray whitespace/commas that sneak in when keys are pasted into settings.
 export const env = (k: string) => process.env[k]?.trim().replace(/[\s,]+$/, "") || undefined;
 
-export type ProviderId = "nebius-large" | "nebius-small" | "openai";
+export type ProviderId = "nebius-large" | "nebius-small" | "openai" | "openai-legacy";
 
 interface ProviderCfg {
   label: string;
@@ -37,11 +37,18 @@ export function providers(): Record<ProviderId, ProviderCfg> {
       priceOut: Number(env("NEBIUS_SMALL_PRICE_OUT") || 0.3),
     },
     openai: {
-      label: "Closed model (OpenAI)",
+      label: "Closed model (OpenAI, current)",
       apiKey: env("OPENAI_API_KEY"),
-      model: env("OPENAI_MODEL") || "gpt-4o-mini",
-      priceIn: Number(env("OPENAI_PRICE_IN") || 0.15),
-      priceOut: Number(env("OPENAI_PRICE_OUT") || 0.6),
+      model: env("OPENAI_MODEL") || "gpt-5.4-mini",
+      priceIn: Number(env("OPENAI_PRICE_IN") || 0.75),
+      priceOut: Number(env("OPENAI_PRICE_OUT") || 4.5),
+    },
+    "openai-legacy": {
+      label: "Closed model (OpenAI, deprecated)",
+      apiKey: env("OPENAI_API_KEY"),
+      model: env("OPENAI_LEGACY_MODEL") || "gpt-4o-mini",
+      priceIn: Number(env("OPENAI_LEGACY_PRICE_IN") || 0.15),
+      priceOut: Number(env("OPENAI_LEGACY_PRICE_OUT") || 0.6),
     },
   };
 }
@@ -117,8 +124,8 @@ export async function callModel(id: ProviderId, userPrompt: string, timeoutMs = 
       headers: { Authorization: `Bearer ${cfg.apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         model: cfg.model,
-        temperature: 0,
-        max_tokens: 800,
+        // gpt-5 family rejects max_tokens and a custom temperature.
+        ...(/^gpt-5/.test(cfg.model) ? { max_completion_tokens: 4000 } : { temperature: 0, max_tokens: 800 }),
         response_format: { type: "json_object" },
         messages: [
           { role: "system", content: systemPrompt },
