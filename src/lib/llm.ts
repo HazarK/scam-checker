@@ -1,7 +1,9 @@
 // Model calls. Nebius Token Factory and OpenAI both speak the OpenAI-compatible API.
-import OpenAI from "openai";
 import type { Signal } from "./signals";
 import type { Rating } from "./types";
+
+// Trim stray whitespace/commas that sneak in when keys are pasted into settings.
+export const env = (k: string) => process.env[k]?.trim().replace(/[\s,]+$/, "") || undefined;
 
 export type ProviderId = "nebius-large" | "nebius-small" | "openai";
 
@@ -16,30 +18,30 @@ interface ProviderCfg {
 }
 
 export function providers(): Record<ProviderId, ProviderCfg> {
-  const nebiusBase = process.env.NEBIUS_BASE_URL || "https://api.tokenfactory.nebius.com/v1/";
+  const nebiusBase = env("NEBIUS_BASE_URL") || "https://api.tokenfactory.nebius.com/v1/";
   return {
     "nebius-large": {
       label: "Open model, large (Nebius Token Factory)",
       baseURL: nebiusBase,
-      apiKey: process.env.NEBIUS_API_KEY,
-      model: process.env.NEBIUS_MODEL_LARGE || "meta-llama/Llama-3.3-70B-Instruct",
-      priceIn: Number(process.env.NEBIUS_LARGE_PRICE_IN || 0.13),
-      priceOut: Number(process.env.NEBIUS_LARGE_PRICE_OUT || 0.4),
+      apiKey: env("NEBIUS_API_KEY"),
+      model: env("NEBIUS_MODEL_LARGE") || "MiniMaxAI/MiniMax-M3.1-Flash",
+      priceIn: Number(env("NEBIUS_LARGE_PRICE_IN") || 0.15),
+      priceOut: Number(env("NEBIUS_LARGE_PRICE_OUT") || 0.6),
     },
     "nebius-small": {
       label: "Open model, small (Nebius Token Factory)",
       baseURL: nebiusBase,
-      apiKey: process.env.NEBIUS_API_KEY,
-      model: process.env.NEBIUS_MODEL_SMALL || "meta-llama/Meta-Llama-3.1-8B-Instruct",
-      priceIn: Number(process.env.NEBIUS_SMALL_PRICE_IN || 0.02),
-      priceOut: Number(process.env.NEBIUS_SMALL_PRICE_OUT || 0.06),
+      apiKey: env("NEBIUS_API_KEY"),
+      model: env("NEBIUS_MODEL_SMALL") || "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      priceIn: Number(env("NEBIUS_SMALL_PRICE_IN") || 0.1),
+      priceOut: Number(env("NEBIUS_SMALL_PRICE_OUT") || 0.3),
     },
     openai: {
       label: "Closed model (OpenAI)",
-      apiKey: process.env.OPENAI_API_KEY,
-      model: process.env.OPENAI_MODEL || "gpt-4o-mini",
-      priceIn: Number(process.env.OPENAI_PRICE_IN || 0.15),
-      priceOut: Number(process.env.OPENAI_PRICE_OUT || 0.6),
+      apiKey: env("OPENAI_API_KEY"),
+      model: env("OPENAI_MODEL") || "gpt-4o-mini",
+      priceIn: Number(env("OPENAI_PRICE_IN") || 0.15),
+      priceOut: Number(env("OPENAI_PRICE_OUT") || 0.6),
     },
   };
 }
@@ -92,18 +94,32 @@ export function isConfigured(id: ProviderId) {
 export async function callModel(id: ProviderId, userPrompt: string, timeoutMs = 12000): Promise<ModelResult> {
   const cfg = providers()[id];
   if (!cfg.apiKey) throw new Error(`${id} not configured`);
-  const client = new OpenAI({ apiKey: cfg.apiKey, baseURL: cfg.baseURL, timeout: timeoutMs, maxRetries: 1 });
   const t0 = Date.now();
-  const res = await client.chat.completions.create({
-    model: cfg.model,
-    temperature: 0,
-    max_tokens: 400,
-    response_format: { type: "json_object" },
-    messages: [
-      { role: "system", content: SYSTEM_PROMPT },
-      { role: "user", content: userPrompt },
-    ],
-  });
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  let res: any;
+  try {
+    const r = await fetch(`${(cfg.baseURL || "https://api.openai.com/v1/").replace(/\/+$/, "")}/chat/completions`, {
+      method: "POST",
+      signal: ctrl.signal,
+      headers: { Authorization: `Bearer ${cfg.apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: cfg.model,
+        temperature: 0,
+        max_tokens: 800,
+        response_format: { type: "json_object" },
+        messages: [
+          { role: "system", content: SYSTEM_PROMPT },
+          { role: "user", content: userPrompt },
+        ],
+      }),
+    });
+    if (!r.ok) throw new Error(`${id} HTTP ${r.status}`);
+    res = await r.json();
+  } finally {
+    clearTimeout(timer);
+  }
   const latencyMs = Date.now() - t0;
   const raw = res.choices[0]?.message?.content || "{}";
   const parsed = parseJson(raw);
