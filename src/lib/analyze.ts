@@ -79,7 +79,9 @@ export async function analyzeCall(answers: CallAnswers, note = "", hungUp = fals
     ...textSignals(note),
   ];
   const description =
-    `Answers: ${JSON.stringify(answers)}` +
+    `What the person told us about the caller (yes answers only): ${
+      (Object.keys(CALL_SIGNALS) as (keyof CallAnswers)[]).filter((k) => answers[k]).map((k) => CALL_SIGNALS[k].text).join(" ") || "none"
+    }\nNothing else is known about this call. Base reasons only on these answers; do not guess how the call started or ended.` +
     (note.trim() ? `\nWhat the caller said: ${note.trim()}` : "") +
     (hungUp ? "\nThe person has already hung up. Do not tell them to hang up; tell them what to do next." : "");
   const v = await withModel(description, signals, false, { mode: "call" });
