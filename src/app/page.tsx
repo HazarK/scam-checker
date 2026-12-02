@@ -318,6 +318,12 @@ export default function Home() {
 
       {screen === "result" && verdict && (
         <section className="stack">
+          {verdict.before && verdict.before !== verdict.rating && fState === "done" && (
+            <p className="changed">Thanks. Your answers changed the result from “{LABEL[verdict.before]}” to “{LABEL[verdict.rating]}”.</p>
+          )}
+          {verdict.before && verdict.before === verdict.rating && fState === "done" && (
+            <p className="changed">Thanks. We checked again with your answers.</p>
+          )}
           <div className="card" style={{ background: COLORS[verdict.rating].bg, borderColor: COLORS[verdict.rating].fg }}>
             <div className="verdict" style={{ color: COLORS[verdict.rating].fg }}>
               <span className="icon">{COLORS[verdict.rating].icon}</span>
@@ -330,12 +336,6 @@ export default function Home() {
               </>
             )}
           </div>
-          {verdict.before && verdict.before !== verdict.rating && fState === "done" && (
-            <p className="changed">Thanks. Your answers changed the result from “{LABEL[verdict.before]}” to “{LABEL[verdict.rating]}”.</p>
-          )}
-          {verdict.before && verdict.before === verdict.rating && fState === "done" && (
-            <p className="changed">Thanks. We checked again with your answers.</p>
-          )}
           {verdict.questions && verdict.questions.length > 0 && fState === "ask" && (
             <div className="card ask" aria-live="polite">
               <p className="step">Help us be sure · Question {fIndex + 1} of {verdict.questions.length}</p>

@@ -17,7 +17,7 @@ export interface FollowUpQuestion {
 
 export const QUESTIONS = {
   know_sender: "Do you know who sent this?",
-  expected: "Were you expecting this? For example, did you order something or book an appointment?",
+  expected: "Were you expecting this message?",
   asked_money: "Do they ask you to pay, send money or buy gift cards?",
   asked_code: "Do they ask for a code, PIN, password or your card details?",
   met_person: "Have you met this person face to face?",
