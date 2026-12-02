@@ -1,0 +1,26 @@
+/* Learn area. Shares the colour tokens from globals.css. */
+.learn-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.learn-top .brand { text-decoration: none; }
+.lang { display: flex; border: 2px solid var(--line); border-radius: 12px; overflow: hidden; }
+.lang button { font: inherit; font-size: 18px; font-weight: 600; padding: 8px 12px; min-height: 44px; border: 0; background: var(--secondary-bg); color: var(--fg); cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--primary); color: var(--primary-fg); }
+.as-btn { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
+a.card { color: var(--fg); text-decoration: none; display: block; }
+a.card:hover, a.card:focus-visible { border-color: var(--primary); }
+a:focus-visible { outline: 4px solid var(--primary); outline-offset: 3px; }
+.week { border-color: var(--primary); }
+.week .step { margin-bottom: 8px; }
+.lesson-row { display: flex; gap: 16px; align-items: center; }
+.lesson-emoji { font-size: 40px; line-height: 1; flex: none; }
+.lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.lesson-card { display: flex !important; gap: 14px; align-items: center; padding: 16px; min-height: 84px; }
+.lesson-title { font-weight: 700; line-height: 1.25; }
+.example { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.example img { max-width: 100%; max-height: 560px; height: auto; border-radius: 14px; border: 3px solid var(--line); background: #fff; }
+.quiz-img img { max-height: 55vh; }
+.rule { border-color: var(--primary); }
+.rule .say-line { margin-top: 4px; }
+.progress { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.progress span { display: block; height: 100%; background: var(--primary); transition: width .3s; }
+.score { font-size: 80px; line-height: 1; }
+.card a { color: var(--primary); font-weight: 700; }

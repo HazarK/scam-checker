@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { Verdict } from "@/lib/types";
+import { LearnHomeLink, LessonForVerdict } from "./learn/links";
 
 type Screen = "home" | "check" | "call" | "hangup" | "loading" | "result";
 
@@ -175,6 +176,7 @@ export default function Home() {
           <button className="big secondary" onClick={() => setScreen("call")}>
             📞 I'm on a phone call right now
           </button>
+          <LearnHomeLink />
           <p className="fine">We never keep the messages you paste.</p>
         </section>
       )}
@@ -295,6 +297,7 @@ export default function Home() {
             <h2>What to do now</h2>
             <ol>{verdict.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
           </div>
+          <LessonForVerdict verdict={verdict} />
           <div className="row">
             <button className="big secondary" onClick={speak}>🔊 Read it to me</button>
             <button className="big secondary" onClick={share}>👨‍👩‍👧 Send to my family</button>
