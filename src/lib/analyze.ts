@@ -1,4 +1,4 @@
-import { collectSignals, textSignals, type Signal } from "./signals";
+import { collectSignals, extractLinks, textSignals, type Signal } from "./signals";
 import { rulesVerdict, ratingFloor, maxRating, defaultSteps } from "./rules";
 import { buildUserPrompt, callModel, isConfigured, type ProviderId } from "./llm";
 import { maskPersonalData } from "./mask";
@@ -35,13 +35,15 @@ async function withModel(input: string, signals: Signal[], hasLink: boolean, ext
 
 export async function analyzeMessage(input: string): Promise<Verdict> {
   const t0 = Date.now();
-  const report = await collectSignals(input);
-  const onlyLink = report.links.length === 1 && input.trim().split(/\s+/).length === 1;
-  const key = report.links[0];
-  if (onlyLink && key) {
-    const cached = await getCached(key.url);
+  // Look in the URL database first, before the slower live checks.
+  const links = extractLinks(input);
+  const onlyLink = links.length === 1 && input.trim().split(/\s+/).length === 1;
+  if (onlyLink) {
+    const cached = await getCached(links[0].url);
     if (cached) return { ...cached, latencyMs: Date.now() - t0 };
   }
+  const report = await collectSignals(input);
+  const key = report.links[0];
   const v = await withModel(input, report.signals, report.links.length > 0, {
     pageText: report.pageText,
     domainAgeDays: report.domainAgeDays,
