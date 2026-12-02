@@ -94,13 +94,15 @@ export interface ModelResult {
   inputTokens: number;
   outputTokens: number;
   costUsd: number;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  raw?: Record<string, any>;
 }
 
 export function isConfigured(id: ProviderId) {
   return Boolean(providers()[id].apiKey);
 }
 
-export async function callModel(id: ProviderId, userPrompt: string, timeoutMs = 12000): Promise<ModelResult> {
+export async function callModel(id: ProviderId, userPrompt: string, timeoutMs = 12000, systemPrompt = SYSTEM_PROMPT): Promise<ModelResult> {
   const cfg = providers()[id];
   if (!cfg.apiKey) throw new Error(`${id} not configured`);
   const t0 = Date.now();
@@ -119,7 +121,7 @@ export async function callModel(id: ProviderId, userPrompt: string, timeoutMs = 
         max_tokens: 800,
         response_format: { type: "json_object" },
         messages: [
-          { role: "system", content: SYSTEM_PROMPT },
+          { role: "system", content: systemPrompt },
           { role: "user", content: userPrompt },
         ],
       }),
@@ -145,6 +147,7 @@ export async function callModel(id: ProviderId, userPrompt: string, timeoutMs = 
     inputTokens,
     outputTokens,
     costUsd: (inputTokens * cfg.priceIn + outputTokens * cfg.priceOut) / 1_000_000,
+    raw: parsed,
   };
 }
 
