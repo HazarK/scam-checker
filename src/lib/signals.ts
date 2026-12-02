@@ -236,6 +236,8 @@ export async function domainAgeDays(registered: string): Promise<number | undefi
 export async function pageSignals(url: string): Promise<{ signals: Signal[]; text?: string }> {
   try {
     const r = await fetchWithTimeout(url, 3000, { redirect: "follow", headers: { "user-agent": "Mozilla/5.0 (compatible; ScamCheck/0.1)" } });
+    // Blocked or broken pages (bot protection, 403, 500) tell us nothing; don't feed their text to the model.
+    if (!r.ok) return { signals: [] };
     const html = (await r.text()).slice(0, 200_000);
     const signals: Signal[] = [];
     if (/type=["']?password/i.test(html)) signals.push({ id: "password_form", severity: "medium", text: "The page asks for a password." });

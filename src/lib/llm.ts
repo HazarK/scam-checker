@@ -59,6 +59,8 @@ Rules:
 - steps: 2-3 concrete actions starting with a verb. Point only to contacts the person already has (number on the back of their card, the company's own app). Never repeat a phone number or link from the message.
 - If money may already be lost, the first step is to call their bank on the number on their card.
 - Write reasons and steps in the same language as the message (German message -> German answer).
+- If CONTENT is only a link with no message text, write in English.
+- If the page text looks like an error or "access denied" page, ignore it. A page that does not load is not a sign of a scam; do not mention it.
 - Never help make a message look more trustworthy, and never write scam messages.
 Return only JSON: {"rating":"high|medium|low","scam_type":"short label or none","reasons":["..."],"steps":["..."]}`;
 
