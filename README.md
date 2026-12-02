@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CheckFirst (working name)
 
-## Getting Started
+Scam checker for older adults. Paste a message or link, or answer 6 yes/no questions during a phone call,
+and get a Low / Medium / High rating, up to 3 plain reasons, and what to do now. Read-aloud and "send to my family" built in.
 
-First, run the development server:
+## How it decides
+1. **Hard checks (no AI)** in `src/lib/signals.ts`: lookalike brands, risky endings, shorteners, IP links,
+   domain age (RDAP), page asks for card/password, redirects, scam tactics in the text (EN + DE).
+2. **Open model on Nebius Token Factory** (`src/lib/llm.ts`) weighs text + facts, returns JSON.
+3. **Guardrail** (`src/lib/rules.ts` `ratingFloor`): hard facts can raise the rating, never lower it.
+   If the model fails, the rules verdict is shown.
+4. **URL database** (`src/lib/db.ts`, Supabase): site address, rating, reasons, last-reviewed date. Cache for 7 days.
+   Never stores pasted messages; query strings are dropped. Personal data is masked before any model call (`src/lib/mask.ts`).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Run
 ```
+cp .env.example .env.local   # fill in keys
+npm install && npm run dev
+```
+Supabase: run `supabase/schema.sql` in the SQL editor once.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Eval (measurable model advantage)
+`eval/dataset.json`: 60 hand-written cases (30 scam, 30 normal, EN + DE) modelled on common scam patterns.
+```
+npx tsx eval/run.ts                 # all configured setups
+npx tsx eval/run.ts --only rules    # baseline only
+```
+Writes `eval/results.json`, shown at `/results`. Setups: rules only, small open model, large open model, OpenAI.
+Prices per 1M tokens are env-configurable in `src/lib/llm.ts`; check them against the providers' pricing pages before the pitch.
+Rules-only baseline currently: 86.7% accuracy, 80% scams caught, 6.7% false alarms.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Needed network hosts
+api.tokenfactory.nebius.com, api.openai.com, <project>.supabase.co, rdap.org (+ registries it redirects to), vercel.com.

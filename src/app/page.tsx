@@ -1,95 +1,193 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+
+import { useState } from "react";
+import type { Verdict } from "@/lib/types";
+
+type Screen = "home" | "check" | "call" | "loading" | "result";
+
+const CALL_QUESTIONS: { key: string; q: string }[] = [
+  { key: "money", q: "Are they asking you to pay, transfer or move money?" },
+  { key: "code", q: "Are they asking for a code, PIN or password?" },
+  { key: "authority", q: "Do they say they are from your bank, the police or a big company?" },
+  { key: "rush", q: "Are they rushing you or saying something bad will happen?" },
+  { key: "secret", q: "Are they asking you to keep this secret?" },
+  { key: "remote", q: "Do they want you to install an app or open your computer for them?" },
+];
+
+const COLORS = {
+  high: { bg: "var(--red-bg)", fg: "var(--red)", icon: "⛔" },
+  medium: { bg: "var(--amber-bg)", fg: "var(--amber)", icon: "⚠️" },
+  low: { bg: "var(--green-bg)", fg: "var(--green)", icon: "✓" },
+} as const;
 
 export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>src/app/page.tsx</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+  const [screen, setScreen] = useState<Screen>("home");
+  const [input, setInput] = useState("");
+  const [answers, setAnswers] = useState<Record<string, boolean>>({});
+  const [qIndex, setQIndex] = useState(0);
+  const [note, setNote] = useState("");
+  const [verdict, setVerdict] = useState<Verdict | null>(null);
+  const [error, setError] = useState("");
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+  function reset() {
+    window.speechSynthesis?.cancel();
+    setScreen("home");
+    setInput("");
+    setAnswers({});
+    setQIndex(0);
+    setNote("");
+    setVerdict(null);
+    setError("");
+  }
+
+  async function post(url: string, body: unknown) {
+    setScreen("loading");
+    setError("");
+    try {
+      const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || "Something went wrong.");
+      setVerdict(j);
+      setScreen("result");
+    } catch (e) {
+      setError((e as Error).message || "Something went wrong. Please try again.");
+      setScreen(url.includes("call") ? "call" : "check");
+    }
+  }
+
+  function answer(yes: boolean) {
+    const next = { ...answers, [CALL_QUESTIONS[qIndex].key]: yes };
+    setAnswers(next);
+    setQIndex(qIndex + 1);
+  }
+
+  function speak() {
+    if (!verdict || !window.speechSynthesis) return;
+    const text = [verdict.headline, ...verdict.reasons, "What to do now.", ...verdict.steps].join(". ");
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = /[äöüß]|\b(nicht|sie|und|der|die|das)\b/i.test(text) ? "de-DE" : "en-GB";
+    u.rate = 0.9;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  }
+
+  async function share() {
+    if (!verdict) return;
+    const text = `I checked something with CheckFirst: ${verdict.headline}\n\nWhy:\n- ${verdict.reasons.join("\n- ")}\n\nCan you help me?`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ text });
+        return;
+      } catch {
+        /* user cancelled, fall through */
+      }
+    }
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+  }
+
+  return (
+    <main className="wrap">
+      <header className="top">
+        <button className="brand" onClick={reset} aria-label="Back to start">
+          <span className="logo">🛡️</span> CheckFirst
+        </button>
+      </header>
+
+      {screen === "home" && (
+        <section className="stack">
+          <h1>Not sure if something is a scam?</h1>
+          <p className="lead">Check it here first. It's free and takes a few seconds.</p>
+          <button className="big primary" onClick={() => setScreen("check")}>
+            📩 Check a message or link
+          </button>
+          <button className="big secondary" onClick={() => setScreen("call")}>
+            📞 I'm on a phone call right now
+          </button>
+          <p className="fine">We never keep the messages you paste.</p>
+        </section>
+      )}
+
+      {screen === "check" && (
+        <section className="stack">
+          <h1>Paste the message or link</h1>
+          <p className="lead">Copy the text message, email, WhatsApp message or web address, and paste it in the box.</p>
+          <textarea
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="For example: Your parcel is waiting. Pay €1.99 at ..."
+            rows={6}
+            autoFocus
           />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+          {error && <p className="error">{error}</p>}
+          <button className="big primary" disabled={!input.trim()} onClick={() => post("/api/check", { input })}>
+            Check it
+          </button>
+          <button className="link" onClick={reset}>← Back</button>
+        </section>
+      )}
+
+      {screen === "call" && qIndex < CALL_QUESTIONS.length && (
+        <section className="stack">
+          <p className="step">Question {qIndex + 1} of {CALL_QUESTIONS.length}</p>
+          <h1>{CALL_QUESTIONS[qIndex].q}</h1>
+          <div className="row">
+            <button className="big yes" onClick={() => answer(true)}>Yes</button>
+            <button className="big no" onClick={() => answer(false)}>No</button>
+          </div>
+          <button className="link" onClick={() => (qIndex ? setQIndex(qIndex - 1) : reset())}>← Back</button>
+        </section>
+      )}
+
+      {screen === "call" && qIndex >= CALL_QUESTIONS.length && (
+        <section className="stack">
+          <h1>Anything else they said?</h1>
+          <p className="lead">This is optional. For example: "They said my account will be closed today."</p>
+          <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} />
+          {error && <p className="error">{error}</p>}
+          <button className="big primary" onClick={() => post("/api/call", { answers, note })}>
+            Show me what to do
+          </button>
+          <button className="link" onClick={() => setQIndex(CALL_QUESTIONS.length - 1)}>← Back</button>
+        </section>
+      )}
+
+      {screen === "loading" && (
+        <section className="stack center">
+          <div className="spinner" aria-hidden />
+          <h1>Checking…</h1>
+          <p className="lead">This takes a few seconds.</p>
+        </section>
+      )}
+
+      {screen === "result" && verdict && (
+        <section className="stack">
+          <div className="card" style={{ background: COLORS[verdict.rating].bg, borderColor: COLORS[verdict.rating].fg }}>
+            <div className="verdict" style={{ color: COLORS[verdict.rating].fg }}>
+              <span className="icon">{COLORS[verdict.rating].icon}</span>
+              {verdict.headline}
+            </div>
+            {verdict.reasons.length > 0 && (
+              <>
+                <h2>Why</h2>
+                <ul>{verdict.reasons.map((r, i) => <li key={i}>{r}</li>)}</ul>
+              </>
+            )}
+          </div>
+          <div className="card todo">
+            <h2>What to do now</h2>
+            <ol>{verdict.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
+          </div>
+          <div className="row">
+            <button className="big secondary" onClick={speak}>🔊 Read it to me</button>
+            <button className="big secondary" onClick={share}>👨‍👩‍👧 Send to my family</button>
+          </div>
+          <button className="big primary" onClick={reset}>Check something else</button>
+          <p className="fine">
+            This is a warning tool, not a guarantee. If in doubt, ask someone you trust.
+            {verdict.source === "cache" && " (Recently checked result.)"}
+          </p>
+        </section>
+      )}
+    </main>
   );
 }

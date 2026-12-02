@@ -1,0 +1,15 @@
+import { NextResponse } from "next/server";
+import { analyzeCall, type CallAnswers } from "@/lib/analyze";
+
+export const runtime = "nodejs";
+export const maxDuration = 30;
+
+const KEYS: (keyof CallAnswers)[] = ["money", "secret", "authority", "rush", "code", "remote"];
+
+export async function POST(req: Request) {
+  const body = await req.json().catch(() => ({}));
+  const answers: CallAnswers = {};
+  for (const k of KEYS) answers[k] = body.answers?.[k] === true;
+  const note = typeof body.note === "string" ? body.note.slice(0, 1000) : "";
+  return NextResponse.json(await analyzeCall(answers, note));
+}

@@ -1,0 +1,85 @@
+import { collectSignals, textSignals, type Signal } from "./signals";
+import { rulesVerdict, ratingFloor, maxRating, defaultSteps } from "./rules";
+import { buildUserPrompt, callModel, isConfigured, type ProviderId } from "./llm";
+import { maskPersonalData } from "./mask";
+import { getCached, saveVerdict } from "./db";
+import { HEADLINES, type Verdict } from "./types";
+
+const PRIMARY: ProviderId = (process.env.PRIMARY_PROVIDER as ProviderId) || "nebius-large";
+
+async function withModel(input: string, signals: Signal[], hasLink: boolean, extra: Parameters<typeof buildUserPrompt>[2]): Promise<Verdict> {
+  const t0 = Date.now();
+  const mode = extra?.mode ?? "message";
+  const fallback = rulesVerdict(signals, hasLink, mode);
+  if (!isConfigured(PRIMARY)) return { ...fallback, latencyMs: Date.now() - t0 };
+  try {
+    const r = await callModel(PRIMARY, buildUserPrompt(maskPersonalData(input), signals, extra));
+    // Guardrail: hard facts can raise the rating, never lower it.
+    const rating = maxRating(r.rating, ratingFloor(signals));
+    const raised = rating !== r.rating;
+    return {
+      rating,
+      headline: HEADLINES[rating],
+      reasons: (raised ? fallback.reasons : r.reasons.length ? r.reasons : fallback.reasons).slice(0, 3),
+      steps: (raised || !r.steps.length ? defaultSteps(rating, hasLink, mode) : r.steps).slice(0, 3),
+      scamType: r.scamType,
+      source: "model",
+      model: r.model,
+      latencyMs: Date.now() - t0,
+    };
+  } catch (e) {
+    console.error("model call failed", (e as Error).message);
+    return { ...fallback, latencyMs: Date.now() - t0 };
+  }
+}
+
+export async function analyzeMessage(input: string): Promise<Verdict> {
+  const t0 = Date.now();
+  const report = await collectSignals(input);
+  const onlyLink = report.links.length === 1 && input.trim().split(/\s+/).length === 1;
+  const key = report.links[0];
+  if (onlyLink && key) {
+    const cached = await getCached(key.url);
+    if (cached) return { ...cached, latencyMs: Date.now() - t0 };
+  }
+  const v = await withModel(input, report.signals, report.links.length > 0, {
+    pageText: report.pageText,
+    domainAgeDays: report.domainAgeDays,
+    mode: "message",
+  });
+  if (key) await saveVerdict(key.url, key.registered, v);
+  return { ...v, checkedAt: new Date().toISOString(), latencyMs: Date.now() - t0 };
+}
+
+export interface CallAnswers {
+  money?: boolean;
+  secret?: boolean;
+  authority?: boolean;
+  rush?: boolean;
+  code?: boolean;
+  remote?: boolean;
+}
+
+const CALL_SIGNALS: Record<keyof CallAnswers, Signal> = {
+  money: { id: "call_money", severity: "strong", text: "They want you to pay or move money." },
+  secret: { id: "call_secret", severity: "strong", text: "They ask you to keep the call secret." },
+  authority: { id: "call_authority", severity: "medium", text: "They say they are from your bank, the police or a big company. Anyone can pretend this on the phone." },
+  rush: { id: "call_rush", severity: "medium", text: "They are rushing you. Real banks and police give you time." },
+  code: { id: "call_code", severity: "strong", text: "They ask for a code, PIN or password. No real bank or police officer ever asks for these." },
+  remote: { id: "call_remote", severity: "strong", text: "They want you to install an app or give them access to your computer or phone." },
+};
+
+export async function analyzeCall(answers: CallAnswers, note = ""): Promise<Verdict> {
+  const signals: Signal[] = [
+    ...(Object.keys(CALL_SIGNALS) as (keyof CallAnswers)[]).filter((k) => answers[k]).map((k) => CALL_SIGNALS[k]),
+    ...textSignals(note),
+  ];
+  const description =
+    `Answers: ${JSON.stringify(answers)}` + (note.trim() ? `\nWhat the caller said: ${note.trim()}` : "");
+  const v = await withModel(description, signals, false, { mode: "call" });
+  if (v.rating !== "low" && v.source === "model") {
+    const first = "Hang up now. Then call your bank or the company yourself, using the number on your card or their official website.";
+    v.steps = [first, ...v.steps.filter((s) => !/hang up|auflegen/i.test(s))].slice(0, 3);
+  }
+  return { ...v, checkedAt: new Date().toISOString() };
+}

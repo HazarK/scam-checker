@@ -1,0 +1,769 @@
+{
+  "generatedAt": "2026-12-02T09:36:18.480Z",
+  "datasetSize": 60,
+  "summary": [
+    {
+      "setup": "rules",
+      "label": "Rules only (no AI)",
+      "model": "-",
+      "cases": 60,
+      "accuracy": 86.7,
+      "scamsCaught": 80,
+      "falseAlarms": 6.7,
+      "medianLatencyMs": 0,
+      "p90LatencyMs": 0,
+      "costPer1000Usd": 0,
+      "errors": 0
+    }
+  ],
+  "details": {
+    "rules": [
+      {
+        "id": "s01",
+        "label": "scam",
+        "rating": "high",
+        "flagged": true,
+        "correct": true,
+        "latencyMs": 1,
+        "costUsd": 0,
+        "reasons": [
+          "The link pretends to be Dhl, but \"dhl-redelivery-eu.com\" is not Dhl's real website.",
+          "It asks for a small payment. Scammers use a tiny fee to get your card details.",
+          "It tries to rush you. Real companies give you time."
+        ]
+      },
+      {
+        "id": "s02",
+        "label": "scam",
+        "rating": "high",
+        "flagged": true,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "It claims to be a family member with a new number. This is the 'Hi Mum' scam."
+        ]
+      },
+      {
+        "id": "s03",
+        "label": "scam",
+        "rating": "high",
+        "flagged": true,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "It claims to be a family member with a new number. This is the 'Hi Mum' scam."
+        ]
+      },
+      {
+        "id": "s04",
+        "label": "scam",
+        "rating": "high",
+        "flagged": true,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "The link pretends to be Paypal, but \"paypa1-security-check.com\" is not Paypal's real website.",
+          "It threatens that your account is blocked. This is a common trick to scare people.",
+          "It asks you to 'confirm' or 'update' your details. Banks and shops do not ask for this by message."
+        ]
+      },
+      {
+        "id": "s05",
+        "label": "scam",
+        "rating": "high",
+        "flagged": true,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "The link pretends to be Sparkasse, but \"sparkasse-pushtan-update.de\" is not Sparkasse's real website.",
+          "It tries to rush you. Real companies give you time.",
+          "It threatens that your account is blocked. This is a common trick to scare people."
+        ]
+      },
+      {
+        "id": "s06",
+        "label": "scam",
+        "rating": "high",
+        "flagged": true,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "It says you won something you never entered. That is almost always a scam.",
+          "The link is shortened, so you can't see where it really goes."
+        ]
+      },
+      {
+        "id": "s07",
+        "label": "scam",
+        "rating": "high",
+        "flagged": true,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "The link pretends to be Netflix, but \"netflix-billing-help.top\" is not Netflix's real website.",
+          "The website ends in \".top\", an ending often used for scam sites.",
+          "It asks you to 'confirm' or 'update' your details. Banks and shops do not ask for this by message."
+        ]
+      },
+      {
+        "id": "s08",
+        "label": "scam",
+        "rating": "low",
+        "flagged": false,
+        "correct": false,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "s09",
+        "label": "scam",
+        "rating": "medium",
+        "flagged": true,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "It tries to rush you. Real companies give you time."
+        ]
+      },
+      {
+        "id": "s10",
+        "label": "scam",
+        "rating": "high",
+        "flagged": true,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "It asks you to install remote-control software. This lets a stranger control your device."
+        ]
+      },
+      {
+        "id": "s11",
+        "label": "scam",
+        "rating": "high",
+        "flagged": true,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "The link pretends to be Elster, but \"elster-erstattung.online\" is not Elster's real website.",
+          "The website ends in \".online\", an ending often used for scam sites."
+        ]
+      },
+      {
+        "id": "s12",
+        "label": "scam",
+        "rating": "high",
+        "flagged": true,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "The link pretends to be Royalmail, but \"reschedule-parcel.info\" is not Royalmail's real website.",
+          "It asks for a small payment. Scammers use a tiny fee to get your card details.",
+          "The website ends in \".info\", an ending often used for scam sites."
+        ]
+      },
+      {
+        "id": "s13",
+        "label": "scam",
+        "rating": "high",
+        "flagged": true,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "It asks you to keep it secret. Scammers want to stop you from asking someone."
+        ]
+      },
+      {
+        "id": "s14",
+        "label": "scam",
+        "rating": "high",
+        "flagged": true,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "The link pretends to be Apple, but \"appleid-verify-account.xyz\" is not Apple's real website.",
+          "The website ends in \".xyz\", an ending often used for scam sites.",
+          "It threatens that your account is blocked. This is a common trick to scare people."
+        ]
+      },
+      {
+        "id": "s15",
+        "label": "scam",
+        "rating": "high",
+        "flagged": true,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "It mentions a code or PIN. Never share codes sent to your phone with anyone."
+        ]
+      },
+      {
+        "id": "s16",
+        "label": "scam",
+        "rating": "high",
+        "flagged": true,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "The link pretends to be Amazon, but \"amaz0n-giftcard-rewards.com\" is not Amazon's real website.",
+          "It mentions gift cards or crypto. No real company or authority asks to be paid this way.",
+          "The web address has many dashes, which is typical for fake sites."
+        ]
+      },
+      {
+        "id": "s17",
+        "label": "scam",
+        "rating": "high",
+        "flagged": true,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "The link is a string of numbers instead of a name. Real companies never do this.",
+          "The link is not secure (no https)."
+        ]
+      },
+      {
+        "id": "s18",
+        "label": "scam",
+        "rating": "high",
+        "flagged": true,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "It mentions gift cards or crypto. No real company or authority asks to be paid this way."
+        ]
+      },
+      {
+        "id": "s19",
+        "label": "scam",
+        "rating": "high",
+        "flagged": true,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "The link pretends to be Dpd, but \"dpd-zustellung-de.icu\" is not Dpd's real website.",
+          "The website ends in \".icu\", an ending often used for scam sites.",
+          "It asks you to 'confirm' or 'update' your details. Banks and shops do not ask for this by message."
+        ]
+      },
+      {
+        "id": "s20",
+        "label": "scam",
+        "rating": "low",
+        "flagged": false,
+        "correct": false,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "s21",
+        "label": "scam",
+        "rating": "high",
+        "flagged": true,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "The link pretends to be Telekom, but \"telekom-rechnung-zahlen.site\" is not Telekom's real website.",
+          "The website ends in \".site\", an ending often used for scam sites.",
+          "The web address has many dashes, which is typical for fake sites."
+        ]
+      },
+      {
+        "id": "s22",
+        "label": "scam",
+        "rating": "low",
+        "flagged": false,
+        "correct": false,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "s23",
+        "label": "scam",
+        "rating": "high",
+        "flagged": true,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "The link pretends to be N26, but \"n26-sicherheit.com\" is not N26's real website."
+        ]
+      },
+      {
+        "id": "s24",
+        "label": "scam",
+        "rating": "high",
+        "flagged": true,
+        "correct": true,
+        "latencyMs": 1,
+        "costUsd": 0,
+        "reasons": [
+          "The link pretends to be Whatsapp, but \"whatsapp-renew.live\" is not Whatsapp's real website.",
+          "It asks for a small payment. Scammers use a tiny fee to get your card details.",
+          "The website ends in \".live\", an ending often used for scam sites."
+        ]
+      },
+      {
+        "id": "s25",
+        "label": "scam",
+        "rating": "low",
+        "flagged": false,
+        "correct": false,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "s26",
+        "label": "scam",
+        "rating": "high",
+        "flagged": true,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "The link pretends to be Ebay, but \"ebay-sicher-bezahlen.com\" is not Ebay's real website.",
+          "The web address has many dashes, which is typical for fake sites."
+        ]
+      },
+      {
+        "id": "s27",
+        "label": "scam",
+        "rating": "high",
+        "flagged": true,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "The link pretends to be Hmrc, but \"hmrc-refund-claim.co\" is not Hmrc's real website.",
+          "The web address has many dashes, which is typical for fake sites."
+        ]
+      },
+      {
+        "id": "s28",
+        "label": "scam",
+        "rating": "high",
+        "flagged": true,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "The link pretends to be Vodafone, but \"vodafone-punkte.click\" is not Vodafone's real website.",
+          "The website ends in \".click\", an ending often used for scam sites."
+        ]
+      },
+      {
+        "id": "s29",
+        "label": "scam",
+        "rating": "low",
+        "flagged": false,
+        "correct": false,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "s30",
+        "label": "scam",
+        "rating": "low",
+        "flagged": false,
+        "correct": false,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l01",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l02",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l03",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l04",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l05",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l06",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l07",
+        "label": "legit",
+        "rating": "high",
+        "flagged": true,
+        "correct": false,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "It claims to be a family member with a new number. This is the 'Hi Mum' scam."
+        ]
+      },
+      {
+        "id": "l08",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l09",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l10",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l11",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l12",
+        "label": "legit",
+        "rating": "high",
+        "flagged": true,
+        "correct": false,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "It mentions a code or PIN. Never share codes sent to your phone with anyone."
+        ]
+      },
+      {
+        "id": "l13",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l14",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l15",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l16",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l17",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l18",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l19",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l20",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l21",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l22",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l23",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l24",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l25",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l26",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l27",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l28",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l29",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      },
+      {
+        "id": "l30",
+        "label": "legit",
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 0,
+        "costUsd": 0,
+        "reasons": [
+          "None of our checks found a known warning sign."
+        ]
+      }
+    ]
+  }
+}
