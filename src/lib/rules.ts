@@ -23,6 +23,10 @@ export function rulesRating(signals: Signal[]): Rating {
 // The lowest rating the model is allowed to give, based on hard facts.
 export function ratingFloor(signals: Signal[]): Rating {
   const ids = new Set(signals.map((s) => s.id));
+  // Phone calls: a caller asking for money, codes or remote access is a scam until proven otherwise.
+  const call = signals.filter((s) => s.id.startsWith("call_"));
+  if (call.some((s) => s.severity === "strong")) return "high";
+  if (call.length >= 2) return "medium";
   const strongLink = ["impersonation", "ip_host", "card_form"].some((i) => ids.has(i));
   if (strongLink && (ids.has("new_domain") || ids.has("young_domain") || ids.has("card_form"))) return "high";
   if (strongLink || ids.has("new_domain")) return "medium";

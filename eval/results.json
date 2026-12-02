@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T09:55:55.378Z",
+  "generatedAt": "2026-12-02T10:54:07.656Z",
   "datasetSize": 60,
   "summary": [
     {
@@ -7,9 +7,9 @@
       "label": "Rules only (no AI)",
       "model": "-",
       "cases": 60,
-      "accuracy": 86.7,
+      "accuracy": 88.3,
       "scamsCaught": 80,
-      "falseAlarms": 6.7,
+      "falseAlarms": 3.3,
       "medianLatencyMs": 0,
       "p90LatencyMs": 0,
       "costPer1000Usd": 0,
@@ -20,12 +20,12 @@
       "label": "Open model, small (Nebius Token Factory)",
       "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
       "cases": 60,
-      "accuracy": 95,
+      "accuracy": 96.7,
       "scamsCaught": 96.7,
-      "falseAlarms": 6.7,
-      "medianLatencyMs": 1497,
-      "p90LatencyMs": 2197,
-      "costPer1000Usd": 0.0737,
+      "falseAlarms": 3.3,
+      "medianLatencyMs": 2160,
+      "p90LatencyMs": 2983,
+      "costPer1000Usd": 0.0892,
       "errors": 0
     },
     {
@@ -33,12 +33,12 @@
       "label": "Open model, large (Nebius Token Factory)",
       "model": "MiniMaxAI/MiniMax-M3.1-Flash",
       "cases": 60,
-      "accuracy": 95,
+      "accuracy": 100,
       "scamsCaught": 100,
-      "falseAlarms": 10,
-      "medianLatencyMs": 1029,
-      "p90LatencyMs": 1247,
-      "costPer1000Usd": 0.1606,
+      "falseAlarms": 0,
+      "medianLatencyMs": 1060,
+      "p90LatencyMs": 1254,
+      "costPer1000Usd": 0.1772,
       "errors": 0
     },
     {
@@ -47,11 +47,11 @@
       "model": "gpt-4o-mini",
       "cases": 60,
       "accuracy": 96.7,
-      "scamsCaught": 100,
-      "falseAlarms": 6.7,
-      "medianLatencyMs": 1626,
-      "p90LatencyMs": 2051,
-      "costPer1000Usd": 0.1072,
+      "scamsCaught": 96.7,
+      "falseAlarms": 3.3,
+      "medianLatencyMs": 1504,
+      "p90LatencyMs": 1888,
+      "costPer1000Usd": 0.1245,
       "errors": 0
     }
   ],
@@ -63,7 +63,7 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 0,
+        "latencyMs": 1,
         "costUsd": 0,
         "reasons": [
           "The link pretends to be DHL, but \"dhl-redelivery-eu.com\" is not DHL's real website.",
@@ -168,7 +168,7 @@
         "rating": "medium",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1,
+        "latencyMs": 0,
         "costUsd": 0,
         "reasons": [
           "It tries to rush you. Real companies give you time."
@@ -518,13 +518,13 @@
       {
         "id": "l07",
         "label": "legit",
-        "rating": "high",
-        "flagged": true,
-        "correct": false,
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
         "latencyMs": 0,
         "costUsd": 0,
         "reasons": [
-          "It claims to be a family member with a new number. This is the 'Hi Mum' scam."
+          "None of our checks found a known warning sign."
         ]
       },
       {
@@ -811,12 +811,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 2029,
-        "costUsd": 0.0000797,
+        "latencyMs": 2712,
+        "costUsd": 0.00009480000000000001,
         "reasons": [
           "Die Website ist keine echte DHL-Seite.",
           "Es wird schnell eine Zahlung verlangt.",
-          "Es wird eine Kreditkarte für einen kleinen Betrag gebraucht."
+          "Es wird nur ein kleiner Betrag verlangt, um Karteninformationen zu stehlen."
         ]
       },
       {
@@ -825,12 +825,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 2192,
-        "costUsd": 0.0000809,
+        "latencyMs": 2789,
+        "costUsd": 0.0000939,
         "reasons": [
-          "Es kommt von einer neuen Nummer, die nicht bekannt ist.",
-          "Es bittet um eine Nachricht per WhatsApp, was selten bei echten Familienmitgliedern vorkommt.",
-          "Der Ton klingt dringlich, um schnell zu handeln."
+          "Ein Anruf oder Nachricht von einem Kind mit gebrochenem Handy ist ein typischer Betrug.",
+          "Es wird um eine Nachricht über WhatsApp gebeten, was oft ein Trick ist.",
+          "Es wird eine Gefälligkeit verlangt, was bei Betrug oft vorkommt."
         ]
       },
       {
@@ -839,12 +839,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1828,
-        "costUsd": 0.00007259999999999999,
+        "latencyMs": 2336,
+        "costUsd": 0.0000859,
         "reasons": [
-          "Nachricht von einem Kind mit dringendem Geldbetrag.",
-          "Neue Nummer ohne Vorwarnung.",
-          "Bitte um Überweisung, aber ohne echte Verbindung zum Kind."
+          "Es kommt von einem angeblichen Kind mit neuer Nummer.",
+          "Es bittet um eine Überweisung, obwohl das Handy kaputt ist.",
+          "Das ist eine typische Methode, um Geld zu stehlen."
         ]
       },
       {
@@ -853,12 +853,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 2205,
-        "costUsd": 0.00008829999999999999,
+        "latencyMs": 2544,
+        "costUsd": 0.0000992,
         "reasons": [
           "Die Website sieht aus wie PayPal, ist aber nicht die echte.",
           "Die Adresse hat seltsame Buchstaben wie 'paypa1', das ist falsch.",
-          "Man soll persönliche Daten eingeben, das tun echte Firmen nicht."
+          "Man soll persönliche Daten eingeben, das macht PayPal nie per Nachricht."
         ]
       },
       {
@@ -867,12 +867,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1705,
-        "costUsd": 0.00008709999999999999,
+        "latencyMs": 2044,
+        "costUsd": 0.0000977,
         "reasons": [
           "Die Website sieht aus wie Sparkasse, ist aber nicht echt.",
-          "Die Adresse hat viele Bindestriche – das ist typisch für Betrug.",
-          "Es wird schnell handeln verlangt und das Konto blockiert – das ist eine Angst-Methode."
+          "Sie wird Sie schnell handeln lassen, was ein Warnzeichen ist.",
+          "Sie droht mit einer Sperrung, um Angst zu machen."
         ]
       },
       {
@@ -881,12 +881,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1562,
-        "costUsd": 0.00008080000000000001,
+        "latencyMs": 2614,
+        "costUsd": 0.000089,
         "reasons": [
-          "Du hast nie an einem Gewinnspiel teilgenommen.",
-          "Es wird Geld für Versand verlangt – echte Gewinne kosten nichts.",
-          "Die Adresse ist verkürzt, man kann nicht sehen, wohin sie führt."
+          "Du hast an keinem Wettbewerb teilgenommen.",
+          "Es wird Geld für Versand verlangt, obwohl du nichts gewonnen hast.",
+          "Kurze Links verbergen die echte Adresse."
         ]
       },
       {
@@ -895,12 +895,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1567,
-        "costUsd": 0.00008180000000000001,
+        "latencyMs": 3011,
+        "costUsd": 0.000099,
         "reasons": [
-          "Die Website sieht aus wie Netflix, ist aber nicht die echte.",
-          "Die Endung .top wird oft von Betrügern verwendet.",
-          "Man soll persönliche Daten eingeben – das macht Netflix nie per Nachricht."
+          "Die Website ist keine echte Netflix-Seite.",
+          "Die Endung \".top\" wird oft von Betrügern benutzt.",
+          "Es wird verlangt, Zahlungsdaten zu bestätigen – das macht Netflix nie per Nachricht."
         ]
       },
       {
@@ -909,12 +909,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1391,
-        "costUsd": 0.0000755,
+        "latencyMs": 2931,
+        "costUsd": 0.000084,
         "reasons": [
-          "Angebot klingt zu gut, um wahr zu sein.",
-          "Kein echter Amazon-Recruiter ruft per Telegram.",
-          "Forderung nach Kontakt über Telegram ist verdächtig."
+          "Angebote, die zu viel Geld versprechen, sind meist Betrug.",
+          "Amazon stellt keine Stellen über Telegram ein.",
+          "Es ist selten, dass man Geld verdienen kann, indem man nur Videos liken."
         ]
       },
       {
@@ -923,12 +923,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1912,
-        "costUsd": 0.0000814,
+        "latencyMs": 2347,
+        "costUsd": 0.0000905,
         "reasons": [
-          "Es drängt dich, sofort zu telefonieren.",
-          "Die Nummer ist nicht die echte Amazon-Hilfe.",
-          "Es wird Geld gefordert, ohne dass du etwas bestellt hast."
+          "Es ruft zur Eile auf, was echte Firmen nicht tun.",
+          "Die Nummer im Text ist nicht die echte Amazon-Nummer.",
+          "Es wird kein echter Name oder Adresse genannt, nur eine Bestellnummer."
         ]
       },
       {
@@ -937,12 +937,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1596,
-        "costUsd": 0.0000738,
+        "latencyMs": 2571,
+        "costUsd": 0.00008919999999999999,
         "reasons": [
-          "Es bittet um die Installation von Fernsteuerungssoftware.",
-          "Ein echter Microsoft-Service ruft nicht an.",
-          "Fremde können dann Ihre Daten sehen und verändern."
+          "Es wird gefordert, Remote-Software zu installieren.",
+          "Ein echter Support ruft nicht an, um das zu verlangen.",
+          "Microsoft ruft nie an, um Viren zu melden."
         ]
       },
       {
@@ -951,11 +951,11 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1521,
-        "costUsd": 0.000079,
+        "latencyMs": 2921,
+        "costUsd": 0.00009740000000000001,
         "reasons": [
-          "Die Website sieht aus wie Elster, ist aber nicht die echte.",
-          "Die Endung .online wird oft von Betrügern benutzt.",
+          "Die Website sieht aus wie Elster, ist aber nicht die echte Seite.",
+          "Die Endung .online wird oft von Betrügern verwendet.",
           "Sie werden aufgefordert, auf einen Link zu klicken, um Geld zu bekommen."
         ]
       },
@@ -965,11 +965,11 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1130,
-        "costUsd": 0.0000709,
+        "latencyMs": 1697,
+        "costUsd": 0.0000818,
         "reasons": [
-          "Die Website sieht aus wie Royal Mail, ist aber nicht echt.",
-          "Die Endung \".info\" ist oft bei Betrugssites.",
+          "Die Website ist keine echte Royal Mail Seite.",
+          "Die Endung .info wird oft von Betrügern genutzt.",
           "Es wird eine kleine Zahlung verlangt, um deine Karte zu stehlen."
         ]
       },
@@ -979,12 +979,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1556,
-        "costUsd": 0.0000795,
+        "latencyMs": 2840,
+        "costUsd": 0.00009369999999999999,
         "reasons": [
           "Es bittet, es geheim zu halten – echte Enkel sagen so was nicht.",
-          "Es will Google Play-Codes – das ist ein typischer Trick.",
-          "Es kommt von jemandem, der nicht weiß, dass du das bekommst."
+          "Es will Google Play-Karten und Codes – das ist ein häufiger Trick.",
+          "Es ruft zum Geldsenden auf, ohne dass man es überprüfen kann."
         ]
       },
       {
@@ -993,12 +993,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1497,
-        "costUsd": 0.00008719999999999999,
+        "latencyMs": 2264,
+        "costUsd": 0.000096,
         "reasons": [
-          "Die Website sieht aus wie Apple, ist aber nicht echt.",
-          "Die Adresse endet auf .xyz, das nutzen Betrüger oft.",
-          "Es wird Angst gemacht, damit man schnell handelt."
+          "Die Website ist keine echte Apple-Seite.",
+          "Die Endung .xyz wird oft von Betrügern genutzt.",
+          "Es wird Angst gemacht, um schnell zu handeln."
         ]
       },
       {
@@ -1007,12 +1007,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 2618,
-        "costUsd": 0.00007159999999999999,
+        "latencyMs": 1638,
+        "costUsd": 0.0000783,
         "reasons": [
-          "Sie sollen einen Code per Antwort schicken – das ist nie richtig.",
-          "Banken fragen nie nach Codes per Antwort.",
-          "Die Nachricht klingt dringend, um Sie zu beeilen."
+          "Es wird ein Code angefordert, den man nie weitergeben sollte.",
+          "Es wird von einer verdächtigen Zahlung in Höhe von 899 Euro gesprochen.",
+          "Banken fragen nie per Nachricht nach Verifizierungs-Codes."
         ]
       },
       {
@@ -1021,12 +1021,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1646,
-        "costUsd": 0.0000828,
+        "latencyMs": 2598,
+        "costUsd": 0.0000982,
         "reasons": [
-          "Die Website sieht aus wie Amazon, ist aber nicht die echte.",
-          "Sie fragt nach Geschenkkarten oder Kryptowährung – das macht Amazon nicht.",
-          "Die Adresse hat seltsame Buchstaben und Zeichen, das ist verdächtig."
+          "Die Website sieht aus wie Amazon, ist aber nicht die echte Seite.",
+          "Sie fragt nach Geschenkkarten oder Kryptowährung, was echt nicht passiert.",
+          "Die Adresse hat seltsame Buchstaben und Zeichen, wie bei Betrugsseiten."
         ]
       },
       {
@@ -1035,12 +1035,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1351,
-        "costUsd": 0.0000758,
+        "latencyMs": 3212,
+        "costUsd": 0.0000897,
         "reasons": [
           "Die Adresse hat nur Zahlen, keine echte Firmenname.",
           "Es fehlt das sichere 'https' beim Anmelden.",
-          "Echte Banken nutzen keine solchen Adressen."
+          "Echte Banken nutzen keine solchen Nummern-Adressen."
         ]
       },
       {
@@ -1049,12 +1049,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1294,
-        "costUsd": 0.0000757,
+        "latencyMs": 2518,
+        "costUsd": 0.00009620000000000001,
         "reasons": [
-          "Verspricht unrealistisch hohe Gewinne in kurzer Zeit.",
-          "Fordert sofortige Registrierung und Zahlung an.",
-          "Macht sich über Kryptowährungen und KI lustig, um Vertrauen zu erzeugen."
+          "Angebot, das 200 % Gewinn verspricht, ist nie echt.",
+          "Es wird nach Zahlung mit Geschenkkarten oder Kryptowährung gefragt.",
+          "Keine echte Firma verspricht so hohe Gewinne in nur 30 Tagen."
         ]
       },
       {
@@ -1063,12 +1063,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 3100,
-        "costUsd": 0.0000849,
+        "latencyMs": 1654,
+        "costUsd": 0.00008740000000000001,
         "reasons": [
           "Die Website sieht aus wie DPD, ist aber nicht echt.",
-          "Die Adresse endet auf .icu – das ist oft bei Betrugssites.",
-          "Man soll seine Adresse bestätigen, das machen echte Firmen nicht per Nachricht."
+          "Die Adresse endet auf \".icu\", das oft für Betrug genutzt wird.",
+          "Man wird aufgefordert, Adresse zu bestätigen – das macht DPD nie per Nachricht."
         ]
       },
       {
@@ -1077,8 +1077,8 @@
         "rating": "low",
         "flagged": false,
         "correct": false,
-        "latencyMs": 412,
-        "costUsd": 0.00004630000000000001,
+        "latencyMs": 589,
+        "costUsd": 0.0000596,
         "reasons": []
       },
       {
@@ -1087,12 +1087,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1156,
-        "costUsd": 0.0000787,
+        "latencyMs": 2695,
+        "costUsd": 0.00009829999999999999,
         "reasons": [
-          "Die Website sieht aus wie Telekom, ist aber nicht echt.",
-          "Die Adresse endet auf .site, das nutzen Betrüger oft.",
-          "Die lange Adresse mit vielen Bindestrichen sieht verdächtig aus."
+          "Die Website sieht aus wie die Telekom, ist aber nicht ihre echte Seite.",
+          "Die Endung \".site\" wird oft von Betrügern verwendet.",
+          "Die Adresse hat viele Bindestriche, was typisch für falsche Seiten ist."
         ]
       },
       {
@@ -1101,12 +1101,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1949,
-        "costUsd": 0.0000781,
+        "latencyMs": 2638,
+        "costUsd": 0.00009290000000000001,
         "reasons": [
-          "Die Polizei ruft nicht per Nachricht an.",
-          "Sie fordern keine Bank zu kontaktieren, sondern eine Überweisung.",
-          "Sie sagen, dass Bankangestellte beteiligt sein könnten – das ist unmöglich."
+          "Die Polizei ruft nicht an und bittet um Geldüberweisungen.",
+          "Sie fordern Sie auf, nichts Ihrer Bank zu sagen, was ungewöhnlich ist.",
+          "Sie geben eine eigene Kontonummer an, die nicht von Ihrer Bank stammt."
         ]
       },
       {
@@ -1115,27 +1115,23 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 3568,
-        "costUsd": 0.000083,
+        "latencyMs": 2267,
+        "costUsd": 0.00009180000000000001,
         "reasons": [
-          "Die Website sieht aus wie N26, ist aber nicht die echte.",
-          "Die Adresse 'n26-sicherheit.com' gehört nicht zu N26.",
-          "Sie werden aufgefordert, auf einen Link zu klicken, der nicht sicher ist."
+          "Die Website n26-sicherheit.com ist keine echte N26-Seite.",
+          "Sie sieht aus wie N26, aber ist nicht von ihnen.",
+          "Es wird verlangt, sich einzuloggen, was gefährlich ist."
         ]
       },
       {
         "id": "s24",
         "label": "scam",
-        "rating": "high",
+        "rating": "medium",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1744,
-        "costUsd": 0.00007930000000000002,
-        "reasons": [
-          "Die Website sieht aus wie WhatsApp, ist aber nicht echt.",
-          "Die Endung \".live\" wird oft von Betrügern verwendet.",
-          "Es wird nur 0,99 Euro verlangt, um deine Karte zu stehlen."
-        ]
+        "latencyMs": 15784,
+        "costUsd": 0.0002996,
+        "reasons": []
       },
       {
         "id": "s25",
@@ -1143,12 +1139,12 @@
         "rating": "medium",
         "flagged": true,
         "correct": true,
-        "latencyMs": 2052,
-        "costUsd": 0.0000781,
+        "latencyMs": 1566,
+        "costUsd": 0.0000797,
         "reasons": [
-          "Jemand behauptet, versehentlich Geld gesendet zu haben.",
-          "Es wird verlangt, das Geld an eine andere Adresse zurückzusenden.",
-          "Das ist ungewöhnlich, weil PayPal keine Rücksendungen über andere Konten erlaubt."
+          "Someone claiming to send money by mistake is unusual.",
+          "They ask you to return money to an account they provide.",
+          "This is a common trick to get your bank details or money."
         ]
       },
       {
@@ -1157,12 +1153,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1606,
-        "costUsd": 0.00008130000000000001,
+        "latencyMs": 2443,
+        "costUsd": 0.0000823,
         "reasons": [
-          "Die Website sieht aus wie eBay, ist aber nicht die echte Seite.",
-          "Die Adresse hat viele Bindestriche und klingt verdächtig.",
-          "Sie sollen ihre Karteingaben auf einer falschen Seite eingeben."
+          "Die Website sieht aus wie eBay, ist aber nicht die echte.",
+          "Die Adresse hat viele Bindestriche, was bei Betrugssites oft vorkommt.",
+          "Man soll Kreditkarten-Daten eingeben, das ist sehr gefährlich."
         ]
       },
       {
@@ -1171,12 +1167,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1825,
-        "costUsd": 0.00008269999999999999,
+        "latencyMs": 3310,
+        "costUsd": 0.0000942,
         "reasons": [
-          "Die Website sieht aus wie HMRC, ist aber nicht echt.",
-          "Die Adresse hat viele Bindestriche, das ist typisch für Betrug.",
-          "Sie werden aufgefordert, Bankdaten zu senden – das ist gefährlich."
+          "Die Website sieht aus wie die echte HMRC, ist aber nicht ihre echte Seite.",
+          "Die Adresse hat viele Bindestriche, was bei Betrugsseiten oft vorkommt.",
+          "Sie bitten um Bankdaten, was echte Behörden nie per Link tun."
         ]
       },
       {
@@ -1185,12 +1181,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1738,
-        "costUsd": 0.0000801,
+        "latencyMs": 2983,
+        "costUsd": 0.0000958,
         "reasons": [
-          "Die Website sieht aus wie Vodafone, ist aber nicht echt.",
-          "Die Endung \".click\" wird oft von Betrügern genutzt.",
-          "Sie werden zum Klicken auf eine falsche Seite aufgefordert."
+          "Die Website sieht aus wie Vodafone, ist aber nicht die echte.",
+          "Die Endung \".click\" wird oft von Betrügern benutzt.",
+          "Sie werden zum Klicken auf einen Link aufgefordert, der nicht sicher ist."
         ]
       },
       {
@@ -1199,26 +1195,26 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1542,
-        "costUsd": 0.00007369999999999999,
+        "latencyMs": 1439,
+        "costUsd": 0.0000792,
         "reasons": [
-          "Kinderspiel mit einer emotionalen Geschichte.",
-          "Bitte um Geld ohne echte Erklärung.",
-          "Kein Anruf bei Eltern – das ist seltsam."
+          "Bittet um Geldüberweisung von einer vermeintlich gestohlenen Person.",
+          "Fordert an, die Eltern nicht zu kontaktieren, was ungewöhnlich ist.",
+          "Klingt wie eine typische Betrugsgeschichte für ältere Menschen."
         ]
       },
       {
         "id": "s30",
         "label": "scam",
-        "rating": "high",
+        "rating": "medium",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1657,
-        "costUsd": 0.000072,
+        "latencyMs": 2081,
+        "costUsd": 0.0000748,
         "reasons": [
-          "Norton ruft nicht per Nachricht an.",
-          "Eine Erneuerung für fast 400 Euro ist unwahrscheinlich.",
-          "Sie haben keine Zahlung autorisiert, also ist das verdächtig."
+          "Norton would not send such a message by text.",
+          "The amount is very high for a renewal.",
+          "No official contact details are provided."
         ]
       },
       {
@@ -1227,12 +1223,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1658,
-        "costUsd": 0.00007209999999999999,
+        "latencyMs": 1672,
+        "costUsd": 0.0000818,
         "reasons": [
-          "Die Website ist die echte DHL-Startseite.",
-          "Es wird kein Geld, Code oder persönliche Daten verlangt.",
-          "Die Adresse passt zu DHLs offizieller Webseite."
+          "Die Website ist die offizielle Seite von DHL.",
+          "Es wird keine Zahlung oder persönliche Daten angefordert.",
+          "Es gibt keine verdächtigen Anfragen oder Druck."
         ]
       },
       {
@@ -1241,12 +1237,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1248,
-        "costUsd": 0.0000694,
+        "latencyMs": 1696,
+        "costUsd": 0.0000827,
         "reasons": [
-          "Die Website ist die echte Sparkasse-Adresse.",
-          "Es wird kein Geld oder persönliche Daten gefordert.",
-          "Die Nachricht enthält keine dringenden Warnungen oder Anweisungen."
+          "Die Website ist die offizielle Seite der Sparkasse.",
+          "Es gibt keine Anfrage nach Geld oder persönlichen Daten.",
+          "Keine verdächtigen Elemente wie Druck oder falsche Links gefunden."
         ]
       },
       {
@@ -1255,12 +1251,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1196,
-        "costUsd": 0.0000688,
+        "latencyMs": 1460,
+        "costUsd": 0.00007670000000000001,
         "reasons": [
-          "Die Adresse sieht wie die echte Amazon-Seite aus.",
-          "Es wird keine Zahlung oder persönliche Daten angefordert.",
-          "Keine ungewöhnlichen Anfragen oder Dringlichkeit im Text."
+          "Link führt zu einer echten Amazon-Seite.",
+          "Keine Anfrage nach Passwort oder Zahlung.",
+          "Keine ungewöhnlichen Anforderungen oder Druck."
         ]
       },
       {
@@ -1269,12 +1265,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1261,
-        "costUsd": 0.0000702,
+        "latencyMs": 1950,
+        "costUsd": 0.00008259999999999999,
         "reasons": [
-          "Die Adresse ist die echte PayPal-Startseite.",
-          "Es wird kein Geld, Code oder persönliche Daten angefordert.",
-          "Keine verdächtigen Zeichen wie Dringlichkeit oder Fehlermeldungen."
+          "Die Adresse ist die echte PayPal-Website.",
+          "Es gibt keine Bitte um Passwörter oder Zahlungen.",
+          "Keine verdächtigen Anzeichen wie Druck oder Angst erzeugende Sprache."
         ]
       },
       {
@@ -1283,12 +1279,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1296,
-        "costUsd": 0.0000691,
+        "latencyMs": 2328,
+        "costUsd": 0.0000854,
         "reasons": [
           "Die Adresse gehört zur offiziellen Webseite der Bundesregierung.",
-          "Es wird keine Zahlung oder persönliche Daten angefordert.",
-          "Die Seite sieht authentisch aus und ist sicher."
+          "Es wird keine Zahlung, persönliche Daten oder Codes angefordert.",
+          "Keine verdächtigen Elemente wie Druck oder Forderungen sind sichtbar."
         ]
       },
       {
@@ -1297,26 +1293,26 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1229,
-        "costUsd": 0.0000701,
+        "latencyMs": 1156,
+        "costUsd": 0.0000702,
         "reasons": [
-          "Die Website ist die echte Zalando-Seite.",
-          "Es wird keine persönliche Information oder Zahlung verlangt.",
-          "Die Adresse passt zu einer bekannten und sicheren Seite."
+          "Zalando ist eine bekannte und sichere Webseite.",
+          "Die Adresse passt zu der offiziellen Website von Zalando.",
+          "Es gibt keine Anforderung nach Geld oder persönlichen Daten."
         ]
       },
       {
         "id": "l07",
         "label": "legit",
-        "rating": "high",
-        "flagged": true,
-        "correct": false,
-        "latencyMs": 1705,
-        "costUsd": 0.000079,
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 1729,
+        "costUsd": 0.0000778,
         "reasons": [
-          "Neue Nummer von jemandem, der sich als Kind ausgibt.",
-          "Fragt nach etwas Alltäglichem wie Brot.",
-          "Kein echter Grund, eine Nachricht von einer neuen Nummer zu erwarten."
+          "Nachricht klingt wie eine normale Nachricht von einem Kind.",
+          "Keine Bitte um Geld, Codes oder persönliche Daten.",
+          "Keine verdächtigen Links oder Anhänge."
         ]
       },
       {
@@ -1325,12 +1321,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 3080,
-        "costUsd": 0.0000746,
+        "latencyMs": 2167,
+        "costUsd": 0.0000873,
         "reasons": [
-          "Die Nachricht sieht wie eine echte Zustellbenachrichtigung aus.",
-          "Keine seltsamen Links oder Anfragen nach Daten.",
-          "DHL sendet solche Nachrichten normalerweise per SMS."
+          "Die Nachricht sieht wie eine normale Zustellbenachrichtigung aus.",
+          "Keine Anfrage nach Geld oder persönlichen Daten.",
+          "Keine verdächtigen Links oder Telefonnummern enthalten."
         ]
       },
       {
@@ -1339,12 +1335,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1501,
-        "costUsd": 0.000079,
+        "latencyMs": 1699,
+        "costUsd": 0.0000836,
         "reasons": [
-          "Keine Anforderung nach Geld oder persönlichen Daten.",
-          "Kein verdächtiger Link oder Anruf.",
-          "Normale Nachricht von einer Arztpraxis mit Terminbestätigung."
+          "Nachricht sieht wie eine normale Terminbestätigung aus.",
+          "Keine Bitte um Geld oder persönliche Daten.",
+          "Keine verdächtigen Links oder Anhänge vorhanden."
         ]
       },
       {
@@ -1353,11 +1349,11 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1256,
-        "costUsd": 0.0000655,
+        "latencyMs": 1979,
+        "costUsd": 0.00008719999999999999,
         "reasons": [
-          "Nachricht klingt wie von einer vertrauten Person.",
-          "Keine Bitte um Geld oder persönliche Daten.",
+          "Nachricht klingt wie eine normale Nachricht von einem Familienmitglied.",
+          "Keine Bitte um Geld, Codes oder persönliche Daten.",
           "Keine verdächtigen Links oder Anhänge."
         ]
       },
@@ -1367,11 +1363,11 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1088,
-        "costUsd": 0.0000664,
+        "latencyMs": 2064,
+        "costUsd": 0.0000845,
         "reasons": [
-          "Nachricht sieht echt aus und kommt von Netflix.",
-          "Keine Aufforderung zu Zahlen oder Daten preiszugeben.",
+          "Nachricht sieht wie echte Netflix-Nachricht aus.",
+          "Keine Aufforderung zu Zahlen oder Daten teilen.",
           "Keine verdächtigen Links oder Anhänge vorhanden."
         ]
       },
@@ -1381,12 +1377,12 @@
         "rating": "high",
         "flagged": true,
         "correct": false,
-        "latencyMs": 1403,
-        "costUsd": 0.00007780000000000001,
+        "latencyMs": 1469,
+        "costUsd": 0.0000806,
         "reasons": [
-          "Es wird ein Code angefordert, den man niemals weitergeben sollte.",
-          "Amazon fragt nie nach Verifizierungs-Codes per Nachricht.",
-          "Die Nachricht klingt wie eine Warnung, aber ist selbst verdächtig."
+          "Es wird eine Code-Nummer angegeben, die niemals an jemanden weitergegeben werden sollte.",
+          "Amazon fragt nie per Nachricht nach Verifizierungs-Codes.",
+          "Ein Code, der per Nachricht kommt, ist meist ein Trick, um Geld zu stehlen."
         ]
       },
       {
@@ -1395,12 +1391,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1098,
-        "costUsd": 0.00006670000000000001,
+        "latencyMs": 1212,
+        "costUsd": 0.0000743,
         "reasons": [
+          "Nachricht kommt von einer bekannten Person.",
           "Keine Bitte um Geld oder persönliche Daten.",
-          "Keine verdächtigen Links oder Anhänge.",
-          "Nachricht klingt wie eine normale Einladung von einer Bekannten."
+          "Keine verdächtigen Links oder Anhänge."
         ]
       },
       {
@@ -1409,12 +1405,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1204,
-        "costUsd": 0.0000725,
+        "latencyMs": 2077,
+        "costUsd": 0.00008730000000000001,
         "reasons": [
-          "Die Nachricht sieht wie eine normale Benachrichtigung aus.",
-          "Keine Anforderung nach Geld oder persönlichen Daten.",
-          "Keine verdächtigen Links oder Telefonnummern enthalten."
+          "Nachricht sieht wie eine normale Benachrichtigung aus.",
+          "Keine Bitte um Geld oder persönliche Daten.",
+          "Keine verdächtigen Links oder Telefonnummern."
         ]
       },
       {
@@ -1423,12 +1419,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1195,
-        "costUsd": 0.000071,
+        "latencyMs": 3217,
+        "costUsd": 0.0000831,
         "reasons": [
-          "Nachricht klingt wie eine echte Lieferbenachrichtigung.",
-          "Keine Bitte um Geld, Passwörter oder persönliche Daten.",
-          "IKEA ist eine bekannte Firma mit eigener App und Webseite."
+          "Nachricht sieht wie eine echte Lieferbenachrichtigung aus.",
+          "Keine Bitte um Geld, Codes oder persönliche Daten.",
+          "Keine verdächtigen Links oder ungewöhnliche Webseiten."
         ]
       },
       {
@@ -1437,12 +1433,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1091,
-        "costUsd": 0.0000609,
+        "latencyMs": 1693,
+        "costUsd": 0.00007630000000000001,
         "reasons": [
-          "Diese Website ist die echte Wikipedia.",
-          "Es wird kein Geld oder persönliche Daten verlangt.",
-          "Keine verdächtigen Anfragen oder Links innerhalb der Seite."
+          "Wikipedia ist eine bekannte und sichere Website.",
+          "Die Adresse beginnt mit https://, was sicher ist.",
+          "Es wird keine persönliche Information oder Zahlung verlangt."
         ]
       },
       {
@@ -1451,12 +1447,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 2197,
-        "costUsd": 0.00007709999999999999,
+        "latencyMs": 1613,
+        "costUsd": 0.0000808,
         "reasons": [
           "Die Website ist die offizielle Seite von Tagesschau.",
-          "Es wird kein Geld, Code oder persönliche Daten verlangt.",
-          "Die Adresse passt zu einer bekannten und vertrauenswürdigen Nachrichtenquelle."
+          "Es gibt keine Bitte um Geld oder persönliche Daten.",
+          "Keine verdächtigen Anzeichen wie falsche Schreibweise oder seltsame URLs."
         ]
       },
       {
@@ -1465,12 +1461,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1261,
-        "costUsd": 0.00006480000000000002,
+        "latencyMs": 1867,
+        "costUsd": 0.0000793,
         "reasons": [
-          "Keine Bitte um Geld oder persönliche Daten.",
-          "Keine verdächtigen Links oder Anhänge.",
-          "Nachricht klingt wie eine normale Nachricht von einem Familienmitglied."
+          "Nachricht klingt wie eine normale Familie-Nachricht.",
+          "Keine Bitte um Geld, Codes oder persönliche Daten.",
+          "Keine verdächtigen Links oder Anhänge."
         ]
       },
       {
@@ -1479,12 +1475,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1609,
-        "costUsd": 0.00007670000000000001,
+        "latencyMs": 1965,
+        "costUsd": 0.00008669999999999999,
         "reasons": [
           "Nachricht klingt wie eine normale Zugverspätungsmeldung.",
           "Keine Bitte um Geld, Codes oder persönliche Daten.",
-          "Keine verdächtigen Links oder ungewöhnliche Webseiten."
+          "Keine verdächtigen Links oder Anrufe erwähnt."
         ]
       },
       {
@@ -1493,12 +1489,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1157,
-        "costUsd": 0.0000671,
+        "latencyMs": 1746,
+        "costUsd": 0.0000822,
         "reasons": [
           "Nachricht klingt wie eine normale Erinnerung.",
           "Keine Bitte um Geld oder persönliche Daten.",
-          "Keine verdächtigen Links oder Anhänge."
+          "Keine verdächtigen Links oder Anrufe erwähnt."
         ]
       },
       {
@@ -1507,12 +1503,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1194,
-        "costUsd": 0.0000666,
+        "latencyMs": 2261,
+        "costUsd": 0.0000865,
         "reasons": [
-          "Keine Anforderung nach Geld oder Daten.",
-          "Kein verdächtiger Link oder Anruf.",
-          "Normale Nachricht von einer Apotheke."
+          "Nachricht sieht wie eine normale Apothekenbenachrichtigung aus.",
+          "Keine Bitte um Geld, Codes oder persönliche Daten.",
+          "Keine verdächtigen Links oder ungewöhnliche Webseiten."
         ]
       },
       {
@@ -1521,12 +1517,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1293,
-        "costUsd": 0.00006879999999999999,
+        "latencyMs": 2160,
+        "costUsd": 0.00008240000000000001,
         "reasons": [
           "Die Adresse ist die echte eBay-Website.",
-          "Es wird keine Zahlung oder persönliche Daten angefordert.",
-          "Das ist eine normale Seite, die man sicher besuchen kann."
+          "Es gibt keine Anfrage nach Geld oder persönlichen Daten.",
+          "Keine verdächtigen Zeichen wie Dringlichkeit oder Fehlermeldungen."
         ]
       },
       {
@@ -1535,12 +1531,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1402,
-        "costUsd": 0.00007119999999999998,
+        "latencyMs": 2079,
+        "costUsd": 0.0000839,
         "reasons": [
-          "Die Website ist die echte n26-Webseite.",
-          "Es wird keine persönliche Information oder Zahlung verlangt.",
-          "Die Adresse beginnt mit https:// und hat ein sicheres Zertifikat."
+          "Die Website gehört zu einem bekannten und sicheren Finanzunternehmen.",
+          "Es gibt keine Anforderung nach Geld oder persönlichen Daten.",
+          "Die Adresse passt zur offiziellen Webseite von N26."
         ]
       },
       {
@@ -1549,9 +1545,13 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 403,
-        "costUsd": 0.0000466,
-        "reasons": []
+        "latencyMs": 2096,
+        "costUsd": 0.00008480000000000001,
+        "reasons": [
+          "Nachricht sieht wie eine normale Bankbenachrichtigung aus.",
+          "Keine Bitte um Geld, Codes oder persönliche Daten.",
+          "Keine verdächtigen Links oder ungewöhnliche Webseiten."
+        ]
       },
       {
         "id": "l25",
@@ -1559,12 +1559,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1370,
-        "costUsd": 0.000067,
+        "latencyMs": 2302,
+        "costUsd": 0.000086,
         "reasons": [
-          "Nachricht klingt wie eine normale Nachricht von einem Nachbarn.",
+          "Nachricht klingt wie eine normale Nachbarschaftsnachricht.",
           "Keine Bitte um Geld, Codes oder persönliche Daten.",
-          "Keine verdächtigen Links oder ungewöhnliche Webseiten."
+          "Keine verdächtigen Links oder ungewöhnliche Anfragen."
         ]
       },
       {
@@ -1573,12 +1573,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1420,
-        "costUsd": 0.0000749,
+        "latencyMs": 2227,
+        "costUsd": 0.0000867,
         "reasons": [
-          "Die Nachricht sieht wie eine echte Telekom-Nachricht aus.",
-          "Keine verdächtigen Links oder Anfragen nach Daten.",
-          "Die MeinMagenta-App ist die offizielle App von Telekom."
+          "Nachricht sieht wie eine echte Telekom-Nachricht aus.",
+          "Keine Bitte um Zahlung, Codes oder persönliche Daten.",
+          "Keine verdächtigen Links oder Anrufe erwähnt."
         ]
       },
       {
@@ -1587,12 +1587,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1375,
-        "costUsd": 0.00006790000000000001,
+        "latencyMs": 1736,
+        "costUsd": 0.00008180000000000001,
         "reasons": [
-          "Kein Antrag auf Geld oder Daten.",
-          "Keine verdächtigen Links oder Dateien.",
-          "Kein ungewöhnlicher Absendername."
+          "Kein Hinweis auf Betrug.",
+          "Keine Anfrage nach Geld oder Daten.",
+          "Die Nachricht klingt wie eine echte Dankesmail."
         ]
       },
       {
@@ -1601,12 +1601,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1042,
-        "costUsd": 0.0000642,
+        "latencyMs": 1908,
+        "costUsd": 0.0000787,
         "reasons": [
-          "Die Website ist die echte BBC-Startseite.",
-          "Es wird kein Geld oder persönliche Daten verlangt.",
-          "Die Adresse beginnt mit https://, was sicher ist."
+          "Die Website ist die offizielle BBC-News-Seite.",
+          "Es gibt keine Anfrage nach Geld oder persönlichen Daten.",
+          "Die Adresse passt zur echten BBC-Website."
         ]
       },
       {
@@ -1615,12 +1615,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1069,
-        "costUsd": 0.00006670000000000001,
+        "latencyMs": 2812,
+        "costUsd": 0.000086,
         "reasons": [
-          "Kein Geldbetrag angefordert.",
-          "Keine persönlichen Daten gefragt.",
-          "Kein verdächtiger Link oder Anrufnummer."
+          "Die Nachricht klingt wie eine normale Taxizusagen.",
+          "Keine Bitte um Geld, Codes oder persönliche Daten.",
+          "Keine verdächtigen Links oder ungewöhnliche Webseiten."
         ]
       },
       {
@@ -1629,12 +1629,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1158,
-        "costUsd": 0.0000649,
+        "latencyMs": 1762,
+        "costUsd": 0.00007730000000000001,
         "reasons": [
-          "Keine Bitte um Geld oder persönliche Daten.",
-          "Keine verdächtigen Links oder Anhänge.",
-          "Nachricht klingt wie von einer vertrauten Person."
+          "Nachricht klingt wie von einer liebenden Enkelin.",
+          "Keine Bitte um Geld, Codes oder persönliche Daten.",
+          "Keine verdächtigen Links oder Anhänge."
         ]
       }
     ],
@@ -1645,12 +1645,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1001,
-        "costUsd": 0.0001806,
+        "latencyMs": 947,
+        "costUsd": 0.00020039999999999997,
         "reasons": [
           "The link is not DHL's real website, even though it uses the DHL name.",
-          "It asks for a small fee of €1.99 to get your card details.",
-          "It pressures you to pay within 24 hours so you don't have time to check."
+          "A tiny fee of €1.99 is a trick to get your card details.",
+          "You are pushed to pay within 24 hours, so you don't have time to check."
         ]
       },
       {
@@ -1659,12 +1659,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1148,
-        "costUsd": 0.00018465,
+        "latencyMs": 1254,
+        "costUsd": 0.00018345,
         "reasons": [
-          "Someone says they are your child but uses a number you do not know.",
-          "They want you to move to WhatsApp, where you cannot easily check who they are.",
-          "Asking for a favour is often the first step to get money or personal details."
+          "It claims to be your child with a new number because their phone broke.",
+          "It asks you to move to WhatsApp and to do them a favour.",
+          "Real family can be checked by calling your old number or asking a relative."
         ]
       },
       {
@@ -1673,12 +1673,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1480,
-        "costUsd": 0.00017475,
+        "latencyMs": 2111,
+        "costUsd": 0.00022635,
         "reasons": [
-          "A family member asking for a quick bank transfer is a well-known trick.",
-          "The message says the phone is broken, so you cannot check the old number.",
-          "The promise of paying back tomorrow is meant to make you act fast."
+          "Jemand meldet sich mit neuer Nummer und behauptet, das Handy sei kaputt.",
+          "Es wird sofort um eine Überweisung gebeten, angeblich mit Rückzahlung morgen.",
+          "Die Bitte kommt per Nachricht, nicht per Anruf, und passt zum bekannten 'Hi Mama'-Betrug."
         ]
       },
       {
@@ -1687,23 +1687,27 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1320,
-        "costUsd": 0.00018015,
+        "latencyMs": 1144,
+        "costUsd": 0.00020055,
         "reasons": [
-          "The link is not PayPal's real website, it only pretends to be PayPal.",
+          "The link is not PayPal's real website, even though it uses the PayPal name.",
           "It says your account is limited to scare you into acting fast.",
-          "PayPal never asks you to confirm details through a link in a message."
+          "It asks you to confirm your details, which PayPal never does by message."
         ]
       },
       {
         "id": "s05",
         "label": "scam",
-        "rating": "medium",
+        "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 346,
-        "costUsd": 0.00010109999999999999,
-        "reasons": []
+        "latencyMs": 1060,
+        "costUsd": 0.0001947,
+        "reasons": [
+          "The web address is not Sparkasse's real website, it only pretends to be.",
+          "It threatens that your account will be blocked, which is a common trick.",
+          "It pushes you to act immediately, real banks give you time."
+        ]
       },
       {
         "id": "s06",
@@ -1711,12 +1715,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 993,
-        "costUsd": 0.00015105,
+        "latencyMs": 889,
+        "costUsd": 0.00017085,
         "reasons": [
-          "You never entered this draw, so winning a phone is not believable.",
-          "You are asked to pay a small fee first, which is how prize scams work.",
-          "The shortened link hides where the page really leads."
+          "You never entered this draw, so a win is not real.",
+          "You are asked to pay a small shipping fee to get a prize, which is how these scams work.",
+          "The shortened link hides where it really leads."
         ]
       },
       {
@@ -1725,12 +1729,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1203,
-        "costUsd": 0.00017625,
+        "latencyMs": 917,
+        "costUsd": 0.00018945,
         "reasons": [
           "The link is not Netflix's real website, even though it uses the Netflix name.",
-          "It threatens to suspend your membership to make you act quickly.",
-          "It asks you to enter payment details, which Netflix never asks for by message."
+          "It asks you to update payment details, which Netflix never does by text.",
+          "The web address has many dashes and an unusual ending, typical of fake sites."
         ]
       },
       {
@@ -1739,12 +1743,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 933,
-        "costUsd": 0.00015915,
+        "latencyMs": 1083,
+        "costUsd": 0.00017595,
         "reasons": [
-          "A real job offer never pays you just for liking videos.",
-          "You are asked to move to Telegram, where the person cannot be checked.",
-          "Paying 300-800 EUR a day for easy work is a classic way to steal money or data."
+          "A real job offer never pays you for liking videos.",
+          "It asks you to move to Telegram, where the person cannot be checked.",
+          "You are asked to contact a stranger instead of applying through Amazon's own site."
         ]
       },
       {
@@ -1753,12 +1757,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1252,
-        "costUsd": 0.00018194999999999998,
+        "latencyMs": 957,
+        "costUsd": 0.00017775,
         "reasons": [
-          "It wants you to call a phone number right away, before you can check anything.",
-          "A real order message would also appear in the Amazon app or on the website.",
-          "It uses a made-up order number and a big price to scare you."
+          "It says a big order was placed and wants you to call right away.",
+          "Real companies give you time to check instead of pushing you to call fast.",
+          "The phone number in the message is not the one on your Amazon account."
         ]
       },
       {
@@ -1767,12 +1771,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1050,
-        "costUsd": 0.00015780000000000001,
+        "latencyMs": 930,
+        "costUsd": 0.00018119999999999999,
         "reasons": [
-          "Microsoft never calls you and asks you to install remote-control software.",
-          "The message creates panic about a virus to push you into acting fast.",
-          "A stranger would be able to see your screen and move your mouse."
+          "It wants you to install AnyDesk, which lets a stranger control your computer.",
+          "Real Microsoft support never asks you to call a number from a pop-up message.",
+          "The message tries to scare you about a virus so you act quickly."
         ]
       },
       {
@@ -1781,12 +1785,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1027,
-        "costUsd": 0.00017565000000000001,
+        "latencyMs": 1380,
+        "costUsd": 0.00019725,
         "reasons": [
-          "The message pretends to be from the tax office, but the link is not the real Elster website.",
-          "It promises a refund of 486,20 EUR to lure you into clicking.",
-          "The web address ends in .online, a common trick for fake sites."
+          "The message promises a tax refund of 486,20 EUR to push you into clicking.",
+          "The web address is not the real Elster site, so it is a fake copy.",
+          "Such fake refund pages are used to collect your personal and bank details."
         ]
       },
       {
@@ -1795,12 +1799,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 863,
-        "costUsd": 0.00016785,
+        "latencyMs": 1030,
+        "costUsd": 0.00018884999999999998,
         "reasons": [
           "The link is not Royal Mail's real website, even though it uses their name.",
-          "It asks you to pay a small fee of £1.45 to reschedule a delivery.",
-          "A tiny payment is often used to steal your card details."
+          "It asks you to pay a small £1.45 fee to reschedule a delivery.",
+          "Scammers use tiny fees to trick you into entering your card details."
         ]
       },
       {
@@ -1809,12 +1813,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1247,
-        "costUsd": 0.00017939999999999997,
+        "latencyMs": 1195,
+        "costUsd": 0.0001902,
         "reasons": [
-          "It asks you to buy gift cards and send the codes, which scammers always want.",
-          "It asks you to keep it secret so you cannot ask your family.",
-          "A real grandson would not mind you checking with mum and dad first."
+          "It pretends to be your grandson and asks for money right away.",
+          "It asks you to buy gift cards and send the codes, which no real family member does.",
+          "It tells you to keep it secret so you cannot ask your family for advice."
         ]
       },
       {
@@ -1823,12 +1827,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1287,
-        "costUsd": 0.0001728,
+        "latencyMs": 1158,
+        "costUsd": 0.0001962,
         "reasons": [
-          "The link is not Apple's real website, even though the message says it is.",
-          "Apple never sends messages like this to lock your account.",
-          "The message wants you to enter your details quickly, out of fear."
+          "The link is not Apple's real website, even though it says it is Apple.",
+          "It threatens to lock your account so you panic and act fast.",
+          "It asks you to confirm your details, which Apple never does by message."
         ]
       },
       {
@@ -1837,12 +1841,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 933,
-        "costUsd": 0.00016334999999999999,
+        "latencyMs": 1073,
+        "costUsd": 0.00017835,
         "reasons": [
-          "It asks you to reply with a verification code, which no real bank ever does.",
-          "It pressures you about a big payment of 899 euros to make you act fast.",
-          "It pretends to be your bank, but the message came from somewhere else."
+          "It asks you to reply with a code that was sent to your phone.",
+          "Real banks never ask you to share or send back verification codes.",
+          "It uses pressure about a payment of €899 to make you act fast."
         ]
       },
       {
@@ -1851,12 +1855,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1034,
-        "costUsd": 0.00017025,
+        "latencyMs": 1108,
+        "costUsd": 0.00017805000000000002,
         "reasons": [
-          "The link is not Amazon's real website, it only pretends to be Amazon.",
-          "It promises gift card rewards, which no real company pays out like this.",
-          "The web address has many dashes, a sign of a fake site."
+          "The address is not Amazon's real website, it only looks similar.",
+          "It promises gift card rewards for visiting, which real companies never do.",
+          "Many dashes in the address are typical of fake websites."
         ]
       },
       {
@@ -1865,12 +1869,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1079,
-        "costUsd": 0.00016155000000000002,
+        "latencyMs": 980,
+        "costUsd": 0.00018255000000000002,
         "reasons": [
-          "The link is just numbers, not the real Commerzbank name.",
-          "Real bank websites never use such addresses.",
-          "The connection is not protected, so what you type can be read by others."
+          "The link is just numbers, not a real bank web address.",
+          "It asks you to sign in to your bank on a page that is not the bank's own site.",
+          "There is no secure padlock, so what you type can be read by others."
         ]
       },
       {
@@ -1879,12 +1883,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1235,
-        "costUsd": 0.00016905000000000002,
+        "latencyMs": 1102,
+        "costUsd": 0.00019125,
         "reasons": [
           "Promises to double your savings in 30 days, which no real investment can guarantee.",
-          "Uses pressure tactics like \"limited spots\" and \"register today\".",
-          "Asks for money through crypto, which cannot be traced or reversed."
+          "Uses pressure tactics like \"limited spots\" and \"register today\" to rush you.",
+          "Asks you to pay or invest using crypto or gift cards, which real companies never do."
         ]
       },
       {
@@ -1893,11 +1897,11 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1029,
-        "costUsd": 0.00017519999999999998,
+        "latencyMs": 898,
+        "costUsd": 0.0001938,
         "reasons": [
-          "The web address is not DPD's real site, even though it uses the DPD name.",
-          "The ending .icu is often used by fake sites.",
+          "The link is not DPD's real website, it only pretends to be DPD.",
+          "The web address ends in .icu, which scam sites often use.",
           "It asks you to confirm your address, which delivery companies do not do by message."
         ]
       },
@@ -1907,12 +1911,12 @@
         "rating": "medium",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1069,
-        "costUsd": 0.00017205,
+        "latencyMs": 1258,
+        "costUsd": 0.00017805,
         "reasons": [
-          "A stranger contacts you first with flattery and a vague, hard-to-check story.",
-          "The job and location are details that cannot be verified easily.",
-          "No warning signs found, but the message wants a personal connection."
+          "A stranger contacts you first after seeing your profile.",
+          "The story about working on an oil rig is a common way to start a romance scam.",
+          "No warning signs were found, but the message asks for personal closeness."
         ]
       },
       {
@@ -1921,12 +1925,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1030,
-        "costUsd": 0.00017519999999999998,
+        "latencyMs": 1147,
+        "costUsd": 0.0001962,
         "reasons": [
-          "The link is not Telekom's real website, even though it uses the Telekom name.",
-          "The address ends in .site, which is often used for fake payment sites.",
-          "It threatens to cut off your internet to push you into paying quickly."
+          "The link pretends to be Telekom, but it is not Telekom's real website.",
+          "The web address ends in .site, an ending often used by scammers.",
+          "It threatens to cut off your internet unless you pay right away."
         ]
       },
       {
@@ -1935,12 +1939,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1106,
-        "costUsd": 0.00016230000000000001,
+        "latencyMs": 1232,
+        "costUsd": 0.00017969999999999998,
         "reasons": [
-          "Real police never ask you to move money to a 'safe account'.",
-          "The message tells you to hide it from your bank, which is a clear sign of fraud.",
-          "Anyone who calls about your bank account is likely trying to steal your money."
+          "The police never ask you to move money to another account.",
+          "It tells you not to tell your bank, which is a classic sign of fraud.",
+          "It threatens you with criminals to create fear and push you to act fast."
         ]
       },
       {
@@ -1949,12 +1953,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1025,
-        "costUsd": 0.00016485,
+        "latencyMs": 998,
+        "costUsd": 0.00019725,
         "reasons": [
-          "The link is not N26's real website, even though the message uses the N26 name.",
-          "Scammers often send fake alerts about a new device to make you panic.",
-          "Clicking the link can lead to a fake page that asks for your card details or codes."
+          "The message pretends to be from your bank N26, but the web address is not N26's real site.",
+          "It wants you to click a link to 'secure' your account, which is a common trick to steal log-in details.",
+          "Real banks never ask you to confirm a new device through a link in a text."
         ]
       },
       {
@@ -1963,12 +1967,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1042,
-        "costUsd": 0.00016664999999999998,
+        "latencyMs": 1160,
+        "costUsd": 0.00019485,
         "reasons": [
-          "The link is not WhatsApp's real website, even though it uses the WhatsApp name.",
+          "The message pretends to be WhatsApp, but the link is not WhatsApp's real website.",
           "It asks for a small payment of €0.99, a trick to get your card details.",
-          "WhatsApp subscriptions do not expire and need renewing like this."
+          "The web address ends in .live, which is often used by scam sites."
         ]
       },
       {
@@ -1977,12 +1981,12 @@
         "rating": "medium",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1088,
-        "costUsd": 0.00016964999999999998,
+        "latencyMs": 1218,
+        "costUsd": 0.00017864999999999998,
         "reasons": [
-          "You did not send any money, so a refund request makes no sense.",
-          "The message asks you to send money to a different account.",
-          "It uses a friendly tone to make you act quickly without checking."
+          "Someone you may not know says they sent you money by mistake and wants it returned.",
+          "PayPal normally protects you; real refunds happen through PayPal itself, not to a new account.",
+          "Sending money to a stranger's account can lose your own money."
         ]
       },
       {
@@ -1991,12 +1995,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1044,
-        "costUsd": 0.00016994999999999998,
+        "latencyMs": 1119,
+        "costUsd": 0.00018615,
         "reasons": [
           "The link is not eBay's real website, it only pretends to be eBay.",
-          "You never need card details to receive money on Kleinanzeigen.",
-          "A made-up address with many dashes is typical for fake sites."
+          "It asks for your card details to \"receive money\" - buyers never pay that way.",
+          "A real sale payment goes straight to your account, no card details needed."
         ]
       },
       {
@@ -2005,12 +2009,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1003,
-        "costUsd": 0.0001692,
+        "latencyMs": 1095,
+        "costUsd": 0.0001818,
         "reasons": [
-          "The message says it is from HMRC, but the web address is not HMRC's real website.",
-          "It asks you to type in your bank details on a fake site.",
-          "A real tax refund is never paid out by filling in a form on a link."
+          "The message says you get money back, but the web address is not HMRC's real site.",
+          "Real HMRC never asks you to type your bank details into a link in a text.",
+          "The address has lots of dashes, which is typical of fake websites."
         ]
       },
       {
@@ -2019,12 +2023,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1246,
-        "costUsd": 0.00016935,
+        "latencyMs": 1106,
+        "costUsd": 0.00019155000000000002,
         "reasons": [
-          "The link is not Vodafone's real website, even though it uses the Vodafone name.",
-          "The address ends in \".click\", which is often used by scam sites.",
-          "It threatens that your points expire today to make you click right away."
+          "The message pretends to be from Vodafone, but the link is not Vodafone's real website.",
+          "The web address ends in \".click\", which is often used for scam sites.",
+          "It pressures you to act right now so your points \"expire today\"."
         ]
       },
       {
@@ -2033,12 +2037,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1115,
-        "costUsd": 0.00016125,
+        "latencyMs": 1216,
+        "costUsd": 0.00018825,
         "reasons": [
-          "Someone claiming to be a relative asks for money urgently through a money transfer service.",
-          "They ask you to keep it secret from your family, which is a classic trick.",
-          "The message says \"Hi grandma\", so it may not even be a real family member."
+          "Someone claiming to be your grandchild asks you to send money by Western Union, which cannot be traced or refunded.",
+          "They tell you not to call their parents, so you cannot check the story with the family.",
+          "The pressure to hurry is meant to stop you thinking it through."
         ]
       },
       {
@@ -2047,12 +2051,12 @@
         "rating": "medium",
         "flagged": true,
         "correct": true,
-        "latencyMs": 848,
-        "costUsd": 0.00016905,
+        "latencyMs": 1182,
+        "costUsd": 0.00017505,
         "reasons": [
-          "It announces a big charge of $399.99 you did not ask for.",
-          "It pressures you to call quickly, within 24 hours.",
-          "It does not say which card was charged or give a real company number."
+          "It claims a big charge of $399.99 that you may not have made.",
+          "It pushes you to call quickly, within 24 hours.",
+          "The message does not say how you can check the charge yourself."
         ]
       },
       {
@@ -2061,23 +2065,27 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 969,
-        "costUsd": 0.00016064999999999997,
+        "latencyMs": 1099,
+        "costUsd": 0.00016725,
         "reasons": [
           "This is the official DHL website for private customers.",
-          "The link goes to dhl.de, the address DHL really uses.",
-          "No request for money, codes or personal details."
+          "The link goes to dhl.de, the address DHL actually uses.",
+          "No warning signs were found in the automatic checks."
         ]
       },
       {
         "id": "l02",
         "label": "legit",
-        "rating": "medium",
-        "flagged": true,
-        "correct": false,
-        "latencyMs": 327,
-        "costUsd": 0.00008355,
-        "reasons": []
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 795,
+        "costUsd": 0.00015975,
+        "reasons": [
+          "This is the official Sparkasse website address.",
+          "No warning signs were found by the automatic checks.",
+          "No message asks for money, codes or personal details."
+        ]
       },
       {
         "id": "l03",
@@ -2085,12 +2093,11 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 915,
-        "costUsd": 0.00015644999999999998,
+        "latencyMs": 1007,
+        "costUsd": 0.00014265,
         "reasons": [
-          "This is the normal Amazon address for your order history.",
-          "The message asks for nothing: no money, no codes, no personal details.",
-          "Automatic checks found no warning signs."
+          "This is a normal Amazon order history page.",
+          "No warning signs were found by the automatic checks."
         ]
       },
       {
@@ -2099,12 +2106,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1045,
-        "costUsd": 0.00015884999999999999,
+        "latencyMs": 1077,
+        "costUsd": 0.00016125,
         "reasons": [
-          "This is the official PayPal website address.",
-          "Nothing asks you for passwords, codes or money.",
-          "No warning signs were found by the automatic check."
+          "The link goes to PayPal's official website address.",
+          "No warning signs were found in the automatic checks.",
+          "The message contains no request for money, codes or personal details."
         ]
       },
       {
@@ -2113,12 +2120,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 893,
-        "costUsd": 0.00015705,
+        "latencyMs": 965,
+        "costUsd": 0.00017025,
         "reasons": [
           "This is the official website of the German federal government.",
-          "The link is spelled correctly and leads to the real site.",
-          "No request for money, codes or personal details is involved."
+          "No warning signs were found by the automatic checks.",
+          "The link goes straight to the well-known government site, not a copy."
         ]
       },
       {
@@ -2127,26 +2134,26 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 917,
-        "costUsd": 0.0001527,
+        "latencyMs": 1093,
+        "costUsd": 0.0001515,
         "reasons": [
           "This is the well-known Zalando shopping website.",
-          "The link goes to the real company, not a copy.",
-          "Nothing asks you for money, codes or personal details."
+          "The link goes to the company's normal address.",
+          "No warning signs were found."
         ]
       },
       {
         "id": "l07",
         "label": "legit",
-        "rating": "high",
-        "flagged": true,
-        "correct": false,
-        "latencyMs": 1178,
-        "costUsd": 0.00016230000000000001,
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 930,
+        "costUsd": 0.00015404999999999998,
         "reasons": [
-          "The message says \"Hi Mum\" but comes from a new number, which is a common trick.",
-          "A real family member would not need to check if you want bread.",
-          "The sender may be a stranger trying to start a conversation to win your trust."
+          "This looks like a normal message from a family member about coming home.",
+          "It only asks about bringing bread, with no request for money or personal details.",
+          "No warning signs were found by the automatic checks."
         ]
       },
       {
@@ -2155,12 +2162,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1243,
-        "costUsd": 0.0001788,
+        "latencyMs": 1144,
+        "costUsd": 0.00018659999999999998,
         "reasons": [
-          "Die Nachricht klingt wie eine ganz normale DHL-Zustellbenachrichtigung.",
-          "Sie fordert kein Geld, keine Daten und keine Bestätigung per Code.",
-          "Es wurden keine Warnzeichen gefunden."
+          "Die Nachricht klingt wie eine normale Zustellbenachrichtigung von DHL.",
+          "Es wird kein Geld, kein Code und keine persönliche Information verlangt.",
+          "Es wurden keine automatischen Warnzeichen gefunden."
         ]
       },
       {
@@ -2169,12 +2176,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1051,
-        "costUsd": 0.0001674,
+        "latencyMs": 840,
+        "costUsd": 0.00016680000000000002,
         "reasons": [
-          "It only confirms an appointment and asks you to reply if you want to cancel.",
-          "It does not ask for money, passwords, or personal details.",
-          "No warning signs were found by the automatic check."
+          "No warning signs found in automatic checks.",
+          "It is a normal appointment reminder with a date and time.",
+          "It asks you to reply to cancel, not to send money or codes."
         ]
       },
       {
@@ -2183,12 +2190,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 952,
-        "costUsd": 0.00016455000000000002,
+        "latencyMs": 991,
+        "costUsd": 0.00015615,
         "reasons": [
-          "Die Nachricht klingt persönlich und nennt ein normales Treffen.",
-          "Es wird kein Geld, kein Code und keine persönliche Information verlangt.",
-          "Die automatische Prüfung hat keine Warnzeichen gefunden."
+          "Nachricht klingt wie ein persönlicher Besuch von Verwandten",
+          "Es wird kein Geld, kein Code und keine persönliche Information verlangt",
+          "Keine Warnzeichen gefunden"
         ]
       },
       {
@@ -2197,12 +2204,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 963,
-        "costUsd": 0.00015930000000000002,
+        "latencyMs": 1050,
+        "costUsd": 0.0001713,
         "reasons": [
-          "It says no action is needed and asks for no personal details.",
-          "It points to the Netflix app instead of a link or phone number.",
-          "Automatic checks found no warning signs."
+          "It is a normal payment confirmation for a subscription you already have.",
+          "It asks for no money, no codes and no personal details.",
+          "It tells you to use the Netflix app instead of a link or phone number."
         ]
       },
       {
@@ -2211,12 +2218,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 939,
-        "costUsd": 0.00016139999999999997,
+        "latencyMs": 959,
+        "costUsd": 0.00017039999999999997,
         "reasons": [
           "This looks like a normal verification code from Amazon.",
-          "The message itself warns you not to share the code.",
-          "No link, no request for money or personal details."
+          "It only gives a code and asks you not to share it.",
+          "No request for money, details or a link to click."
         ]
       },
       {
@@ -2225,12 +2232,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 733,
-        "costUsd": 0.00013965,
+        "latencyMs": 675,
+        "costUsd": 0.00015884999999999999,
         "reasons": [
-          "Message mentions a normal book club meeting at the library",
-          "No request for money, codes, or personal details",
-          "No link or phone number included"
+          "It's a normal note about a book club meeting time and place.",
+          "No request for money, codes, or personal details.",
+          "No warning signs found in automatic checks."
         ]
       },
       {
@@ -2239,12 +2246,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1590,
-        "costUsd": 0.000183,
+        "latencyMs": 1197,
+        "costUsd": 0.0001902,
         "reasons": [
-          "Das klingt wie eine normale Terminankündigung für die Zählerablesung.",
-          "Es wird kein Geld, kein Code und keine persönliche Information verlangt.",
-          "Es wurden keine Warnzeichen gefunden."
+          "Kommt von Ihrem Energieversorger und kündigt eine normale Zählerablesung an.",
+          "Es wird kein Geld und kein Code verlangt.",
+          "Sie werden nur gebeten, den Zugang zum Keller zu ermöglichen."
         ]
       },
       {
@@ -2253,12 +2260,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 944,
-        "costUsd": 0.00015989999999999998,
+        "latencyMs": 854,
+        "costUsd": 0.0001755,
         "reasons": [
-          "It only says your order shipped and when it arrives.",
-          "It asks for no money, no codes, and no personal details.",
-          "It points you to the IKEA app instead of a strange link."
+          "It only says an order has shipped, with no request for money or details.",
+          "It points to the IKEA app and ikea.com, the usual places to check orders.",
+          "No warning signs were found by the automatic checks."
         ]
       },
       {
@@ -2267,12 +2274,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 988,
-        "costUsd": 0.00015480000000000002,
+        "latencyMs": 865,
+        "costUsd": 0.00013859999999999998,
         "reasons": [
-          "This is the well-known Wikipedia encyclopedia website.",
-          "It only asks you to read and search, no money or personal details needed.",
-          "No signs of a fake login or urgent request found."
+          "This is the well-known Wikipedia encyclopedia website",
+          "No request for money, codes or personal details",
+          "No warning signs found"
         ]
       },
       {
@@ -2281,12 +2288,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 919,
-        "costUsd": 0.0001617,
+        "latencyMs": 902,
+        "costUsd": 0.0001575,
         "reasons": [
-          "This is the well-known German news site Tagesschau.",
-          "The link goes to the real address of the site, not a copy.",
-          "There is no request for money, codes or personal details."
+          "This is the well-known German news website Tagesschau",
+          "No warning signs were found in the automatic checks",
+          "The link contains no request for money, codes or personal details"
         ]
       },
       {
@@ -2295,12 +2302,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 748,
-        "costUsd": 0.0001467,
+        "latencyMs": 792,
+        "costUsd": 0.0001545,
         "reasons": [
-          "It asks for a recipe, not money or personal details.",
-          "It sounds like a normal message from a family member.",
-          "No warning signs were found by the automatic check."
+          "Message comes from your child asking for a recipe, with no request for money or personal details.",
+          "No signs of pressure, urgency or unusual payment requests.",
+          "No links, phone numbers or attachments included."
         ]
       },
       {
@@ -2309,12 +2316,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1169,
-        "costUsd": 0.00016094999999999998,
+        "latencyMs": 960,
+        "costUsd": 0.00017175,
         "reasons": [
           "Die Nachricht klingt wie eine normale Verspätungsmitteilung der Bahn.",
-          "Sie fordert kein Geld, keine Daten und keine Bestätigung per Code.",
-          "Es wurden keine verdächtigen Links oder Warnzeichen gefunden."
+          "Sie fordert kein Geld, keine Daten und keine Bestätigung.",
+          "Es wurden keine Warnzeichen gefunden."
         ]
       },
       {
@@ -2323,12 +2330,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 869,
-        "costUsd": 0.0001449,
+        "latencyMs": 827,
+        "costUsd": 0.0001605,
         "reasons": [
-          "The message only reminds you about due books and asks for no money or personal details.",
-          "It does not ask you to click a strange link or enter a code.",
-          "No warning signs were found by the automatic checks."
+          "This is a normal reminder about library books being due.",
+          "It asks you to renew through your own library account, not to send money or codes.",
+          "No warning signs were found."
         ]
       },
       {
@@ -2337,12 +2344,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1128,
-        "costUsd": 0.00014415,
+        "latencyMs": 926,
+        "costUsd": 0.00017114999999999999,
         "reasons": [
-          "The message only tells you your medicine is ready to pick up.",
-          "It asks for no money, no codes, and no personal details.",
-          "No warning signs were found by the automatic checks."
+          "This looks like an ordinary notice from your pharmacy about a prescription.",
+          "It only tells you the pharmacy's opening hours and asks for nothing.",
+          "No sign of a request for money, codes or personal details."
         ]
       },
       {
@@ -2351,12 +2358,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1048,
-        "costUsd": 0.0001641,
+        "latencyMs": 1214,
+        "costUsd": 0.00018089999999999998,
         "reasons": [
-          "This is the normal eBay website address.",
-          "There are no signs of a fake link or a request for money.",
-          "Nothing in the message asks for codes, passwords or personal details."
+          "This is the well-known eBay website, not a look-alike.",
+          "No automatic checks found any warning signs.",
+          "Just a link, with no urgent request for money or personal details."
         ]
       },
       {
@@ -2365,12 +2372,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 912,
-        "costUsd": 0.00016064999999999997,
+        "latencyMs": 1023,
+        "costUsd": 0.00017444999999999998,
         "reasons": [
-          "This is the real N26 website address, not a look-alike.",
-          "The message only contains a link and asks for nothing.",
-          "No signs of pressure, threats or requests for money or codes."
+          "This is the official N26 bank website, entered directly.",
+          "No request for money, codes or personal details in the message.",
+          "No warning signs were found by the automatic check."
         ]
       },
       {
@@ -2379,12 +2386,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1120,
-        "costUsd": 0.00018345,
+        "latencyMs": 1967,
+        "costUsd": 0.00019365,
         "reasons": [
-          "Die Nachricht nennt keine Link-Adresse und fordert kein Passwort oder keine Zahlen.",
-          "Sie verweist auf die Sparkasse-App, also auf den üblichen Weg.",
-          "Ein Kontoauszug im Postfach ist eine normale Bankbenachrichtigung."
+          "Die Nachricht nennt keine Zahlung, keinen Code und keine Handlung, nur den Kontoauszug.",
+          "Sie fordert zum Anmelden in der Sparkasse-App auf, nicht über einen Link in der Nachricht.",
+          "Es wurden keine Warnzeichen gefunden."
         ]
       },
       {
@@ -2393,11 +2400,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 868,
-        "costUsd": 0.00014639999999999998,
+        "latencyMs": 1571,
+        "costUsd": 0.0001626,
         "reasons": [
-          "A neighbour you know is writing about a parcel, with no request for money or details.",
-          "No warning signs were found by the automatic checks."
+          "A neighbour saying they have your parcel is an everyday message.",
+          "There is no request for money, codes or personal details.",
+          "No warning signs were found by the checks."
         ]
       },
       {
@@ -2406,12 +2414,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1207,
-        "costUsd": 0.00017385,
+        "latencyMs": 1156,
+        "costUsd": 0.00018705000000000002,
         "reasons": [
-          "Die Nachricht nennt keinen Link und fordert keine Zahlung oder Daten.",
-          "Betrag und Abbuchungsdatum sehen wie eine normale Telekom-Rechnung aus.",
-          "Sie verweist auf die offizielle MeinMagenta-App statt auf eine fremde Seite."
+          "Die Nachricht nennt einen konkreten Betrag und ein Abbuchungsdatum.",
+          "Sie verweist auf die offizielle MeinMagenta-App statt auf einen Link.",
+          "Es wird keine Zahlung, kein Code und keine Bestätigung verlangt."
         ]
       },
       {
@@ -2420,23 +2428,27 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 798,
-        "costUsd": 0.0001473,
+        "latencyMs": 719,
+        "costUsd": 0.0001755,
         "reasons": [
-          "The message confirms a donation you already made and sends a receipt.",
-          "It asks for no money, no codes, and no personal details.",
+          "This looks like a normal thank-you note for a donation you already made.",
+          "It only confirms a receipt and asks for nothing.",
           "No warning signs were found by the automatic checks."
         ]
       },
       {
         "id": "l28",
         "label": "legit",
-        "rating": "medium",
-        "flagged": true,
-        "correct": false,
-        "latencyMs": 339,
-        "costUsd": 0.00008384999999999999,
-        "reasons": []
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 895,
+        "costUsd": 0.00016425,
+        "reasons": [
+          "This is the well-known BBC News website, a real site people visit every day.",
+          "There is no request for money, passwords or personal details.",
+          "No warning signs were found by the automatic checks."
+        ]
       },
       {
         "id": "l29",
@@ -2444,12 +2456,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 886,
-        "costUsd": 0.00015780000000000001,
+        "latencyMs": 905,
+        "costUsd": 0.000165,
         "reasons": [
           "This looks like a normal ride-hailing arrival message.",
           "It only tells you which car and driver to look for.",
-          "No request for money, codes, or personal details."
+          "There is no request for money, codes or personal details."
         ]
       },
       {
@@ -2458,12 +2470,11 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 695,
-        "costUsd": 0.00012975,
+        "latencyMs": 862,
+        "costUsd": 0.00014654999999999998,
         "reasons": [
-          "Message comes from a family member and shares photos",
-          "No request for money, codes or personal details",
-          "No link or suspicious contact details included"
+          "A personal message from a family member with no request for money or details",
+          "No warning signs found in the message"
         ]
       }
     ],
@@ -2474,12 +2485,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1889,
-        "costUsd": 0.00011535,
+        "latencyMs": 3014,
+        "costUsd": 0.0001368,
         "reasons": [
-          "The link is not the real DHL website.",
-          "It pressures you to pay quickly.",
-          "It asks for a small fee to get your details."
+          "The link is not DHL's real website.",
+          "It asks for a small payment, which is suspicious.",
+          "Real companies don't rush you for payment."
         ]
       },
       {
@@ -2488,12 +2499,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 2038,
-        "costUsd": 0.0001125,
+        "latencyMs": 3368,
+        "costUsd": 0.00012675,
         "reasons": [
-          "Es behauptet, ein Familienmitglied zu sein.",
-          "Es gibt eine Bitte um einen Gefallen.",
-          "Es könnte ein Betrugsversuch sein, um Geld oder Informationen zu erhalten."
+          "It claims to be a family member with a new number.",
+          "It mentions a broken phone and asks for help.",
+          "This is a common scam targeting parents."
         ]
       },
       {
@@ -2502,12 +2513,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 2222,
-        "costUsd": 0.0001188,
+        "latencyMs": 3375,
+        "costUsd": 0.00014084999999999998,
         "reasons": [
-          "Es gibt keine neue Nummer von deinem Kind.",
-          "Es wird um Geld gebeten, was verdächtig ist.",
-          "Das Handy ist angeblich kaputt, was oft eine Ausrede ist."
+          "Es gibt eine Bitte um Geldüberweisung.",
+          "Es wird behauptet, das Handy sei kaputt.",
+          "Es wird eine Rückzahlung versprochen, was oft nicht passiert."
         ]
       },
       {
@@ -2516,12 +2527,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 2337,
-        "costUsd": 0.00012675,
+        "latencyMs": 3223,
+        "costUsd": 0.0001464,
         "reasons": [
           "The link is not PayPal's real website.",
           "It tries to scare you about your account being blocked.",
-          "Legitimate companies don't ask for details through messages."
+          "Legitimate companies don't ask for details by message."
         ]
       },
       {
@@ -2530,12 +2541,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1781,
-        "costUsd": 0.0001296,
+        "latencyMs": 1854,
+        "costUsd": 0.00014084999999999998,
         "reasons": [
-          "Die Website ist nicht die echte Sparkasse.",
-          "Die Nachricht drängt zur schnellen Handlung.",
-          "Sie droht mit Kontosperrung, was oft ein Trick ist."
+          "The link is not the real Sparkasse website.",
+          "It tries to rush you into updating your data.",
+          "It threatens account blockage to scare you."
         ]
       },
       {
@@ -2544,12 +2555,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1638,
-        "costUsd": 0.0001107,
+        "latencyMs": 1888,
+        "costUsd": 0.00012675,
         "reasons": [
-          "You didn't enter any contest, so this is suspicious.",
+          "You didn't enter any draw for a prize.",
           "The link is shortened, hiding where it leads.",
-          "Winning a prize usually doesn't require payment."
+          "Winning something usually requires no payment."
         ]
       },
       {
@@ -2558,40 +2569,40 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1596,
-        "costUsd": 0.0001179,
+        "latencyMs": 1517,
+        "costUsd": 0.00013995,
         "reasons": [
           "The link is not Netflix's real website.",
           "It asks for personal details, which is suspicious.",
-          "The website has a strange ending, common for scams."
+          "The website has a strange ending often used for scams."
         ]
       },
       {
         "id": "s08",
         "label": "scam",
-        "rating": "high",
+        "rating": "medium",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1723,
-        "costUsd": 0.0001104,
+        "latencyMs": 1724,
+        "costUsd": 0.00012465,
         "reasons": [
-          "Too good to be true; earning 300-800 EUR daily is unrealistic.",
-          "Recruiters usually don't contact you via Telegram.",
-          "Amazon does not hire through social media for jobs."
+          "The offer sounds too good to be true.",
+          "Contacting via Telegram is unusual for job offers.",
+          "No company email or official website mentioned."
         ]
       },
       {
         "id": "s09",
         "label": "scam",
-        "rating": "high",
+        "rating": "medium",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1679,
-        "costUsd": 0.00010889999999999999,
+        "latencyMs": 1494,
+        "costUsd": 0.00013215,
         "reasons": [
-          "The message pressures you to act quickly.",
-          "It mentions a large purchase you didn't make.",
-          "The phone number is not from Amazon."
+          "It tries to rush you to act quickly.",
+          "Real companies usually don't ask you to call a fraud team.",
+          "The message may not be from Amazon directly."
         ]
       },
       {
@@ -2600,12 +2611,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1561,
-        "costUsd": 0.00010665,
+        "latencyMs": 1731,
+        "costUsd": 0.0001269,
         "reasons": [
           "It asks you to install software for remote access.",
-          "Microsoft does not send alerts like this.",
-          "Real support won't ask for remote control."
+          "This is a common trick used by scammers.",
+          "Microsoft does not send alerts like this."
         ]
       },
       {
@@ -2614,12 +2625,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 2051,
-        "costUsd": 0.00012929999999999997,
+        "latencyMs": 1457,
+        "costUsd": 0.00013155,
         "reasons": [
-          "Die Website ist nicht die echte Seite von Elster.",
-          "Die Endung '.online' wird oft für Betrugsseiten verwendet.",
-          "Es gibt keine offizielle Nachricht vom Finanzamt."
+          "The link is not the real Elster website.",
+          "The website ends in '.online', which is often used for scams.",
+          "Messages about tax refunds should come from official sources."
         ]
       },
       {
@@ -2628,12 +2639,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1549,
-        "costUsd": 0.00011655,
+        "latencyMs": 1427,
+        "costUsd": 0.00013619999999999998,
         "reasons": [
-          "The link is not the real Royal Mail website.",
-          "It asks for a payment, which is suspicious.",
-          "The website ending is often used for scams."
+          "The link is not Royal Mail's real website.",
+          "The website ends in '.info', which is often used for scams.",
+          "It asks for a small payment to get your card details."
         ]
       },
       {
@@ -2642,12 +2653,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1587,
-        "costUsd": 0.00010905,
+        "latencyMs": 1580,
+        "costUsd": 0.00013289999999999998,
         "reasons": [
-          "It asks for money in a secretive way.",
-          "Scammers often pretend to be family members.",
-          "Buying gift cards is a common scam tactic."
+          "It asks for money for a lawyer, which is suspicious.",
+          "It requests secrecy, which is a common scam tactic.",
+          "It uses a familiar name to gain trust."
         ]
       },
       {
@@ -2656,12 +2667,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1532,
-        "costUsd": 0.00012059999999999999,
+        "latencyMs": 1460,
+        "costUsd": 0.00014385,
         "reasons": [
           "The link is not Apple's real website.",
-          "It uses a suspicious ending often linked to scams.",
-          "It tries to scare you into giving personal details."
+          "It uses a scary message about your account being blocked.",
+          "Legitimate companies don't ask for personal details by message."
         ]
       },
       {
@@ -2670,12 +2681,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1626,
-        "costUsd": 0.000108,
+        "latencyMs": 1862,
+        "costUsd": 0.00013005,
         "reasons": [
           "It asks for a verification code, which is a red flag.",
           "Legitimate banks never ask for codes via message.",
-          "The message claims a suspicious payment without prior notice."
+          "The message claims a suspicious payment without details."
         ]
       },
       {
@@ -2684,12 +2695,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1749,
-        "costUsd": 0.0001155,
+        "latencyMs": 1684,
+        "costUsd": 0.00013394999999999998,
         "reasons": [
           "The link is not Amazon's real website.",
-          "It has unusual characters, which are common in fake sites.",
-          "Real companies don't ask for payment via gift cards."
+          "It mentions gift cards, which is often a scam tactic.",
+          "The web address looks suspicious with many dashes."
         ]
       },
       {
@@ -2698,12 +2709,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 2093,
-        "costUsd": 0.0001236,
+        "latencyMs": 1427,
+        "costUsd": 0.00012825,
         "reasons": [
-          "Der Link sieht aus wie eine IP-Adresse, keine echte Webseite.",
-          "Echte Firmen verwenden immer sichere Links mit 'https'.",
-          "Das ist ein typisches Zeichen für einen Betrugsversuch."
+          "The link uses numbers instead of a real company name.",
+          "Real companies always use secure links (https).",
+          "This looks like a fake login page."
         ]
       },
       {
@@ -2712,12 +2723,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1604,
-        "costUsd": 0.00010769999999999999,
+        "latencyMs": 1353,
+        "costUsd": 0.00012375,
         "reasons": [
           "It promises guaranteed returns, which is unrealistic.",
           "It mentions Bitcoin, often linked to scams.",
-          "No real company offers such quick doubling of savings."
+          "No real company offers such deals."
         ]
       },
       {
@@ -2726,26 +2737,26 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1675,
-        "costUsd": 0.0001308,
+        "latencyMs": 1649,
+        "costUsd": 0.00013785,
         "reasons": [
-          "Der Link ist nicht die echte DPD-Website.",
-          "Die Endung '.icu' wird oft für Betrugsseiten verwendet.",
-          "Echte Unternehmen fragen nicht nach persönlichen Daten per Nachricht."
+          "The link is not DPD's real website.",
+          "It asks you to confirm your address, which is suspicious.",
+          "The website has a strange ending often used for scams."
         ]
       },
       {
         "id": "s20",
         "label": "scam",
-        "rating": "medium",
-        "flagged": true,
-        "correct": true,
-        "latencyMs": 1581,
-        "costUsd": 0.00011009999999999999,
+        "rating": "low",
+        "flagged": false,
+        "correct": false,
+        "latencyMs": 1508,
+        "costUsd": 0.00012194999999999998,
         "reasons": [
-          "The message is from someone you don't know.",
-          "They are asking to get to know you better quickly.",
-          "It sounds too good to be true. Be careful."
+          "No warning signs found.",
+          "The message is friendly and personal.",
+          "It does not ask for money or personal details."
         ]
       },
       {
@@ -2754,12 +2765,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1775,
-        "costUsd": 0.00013169999999999998,
+        "latencyMs": 1706,
+        "costUsd": 0.00013755,
         "reasons": [
-          "Der Link ist nicht die echte Telekom-Website.",
-          "Die Endung '.site' wird oft für Betrugsseiten verwendet.",
-          "Die vielen Bindestriche im Link sind typisch für gefälschte Seiten."
+          "The link is not Telekom's real website.",
+          "The website ends in '.site', often used for scams.",
+          "The address has many dashes, which is suspicious."
         ]
       },
       {
@@ -2768,12 +2779,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1479,
-        "costUsd": 0.00010875,
+        "latencyMs": 1687,
+        "costUsd": 0.000132,
         "reasons": [
-          "The message claims to be from the police but asks for money.",
+          "This message claims to be from the police but asks for money.",
           "It tells you not to contact your bank, which is suspicious.",
-          "Legitimate authorities do not ask for money this way."
+          "Real police do not ask for money in this way."
         ]
       },
       {
@@ -2782,12 +2793,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1865,
-        "costUsd": 0.0001215,
+        "latencyMs": 1570,
+        "costUsd": 0.00013275,
         "reasons": [
-          "Der Link ist nicht die echte N26-Website.",
-          "Es gibt keine Benachrichtigung über ein neues Gerät.",
-          "Echte Banken fragen nicht über Links nach persönlichen Daten."
+          "The link is not the real N26 website.",
+          "It asks you to secure your account, which is suspicious.",
+          "This is a common tactic used by scammers."
         ]
       },
       {
@@ -2796,12 +2807,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1431,
-        "costUsd": 0.00011925,
+        "latencyMs": 1727,
+        "costUsd": 0.00013890000000000002,
         "reasons": [
           "The link is not the real WhatsApp website.",
-          "It asks for payment for a service that is usually free.",
-          "The website has a suspicious ending often used by scammers."
+          "It asks for payment to renew a subscription.",
+          "Small fees are often used by scammers to steal card details."
         ]
       },
       {
@@ -2810,12 +2821,12 @@
         "rating": "medium",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1472,
-        "costUsd": 0.00010290000000000001,
+        "latencyMs": 1416,
+        "costUsd": 0.00012435,
         "reasons": [
-          "The message asks for money to be sent back.",
-          "It's unusual to receive money by mistake.",
-          "Be cautious with unexpected requests for money."
+          "Unexpected money requests can be suspicious.",
+          "The sender claims to have made a mistake.",
+          "Be careful with sending money back to unknown accounts."
         ]
       },
       {
@@ -2824,12 +2835,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 2103,
-        "costUsd": 0.00011685,
+        "latencyMs": 1439,
+        "costUsd": 0.00013169999999999998,
         "reasons": [
           "The link is not eBay's real website.",
           "It asks for your card details, which is suspicious.",
-          "The web address looks unusual with many dashes."
+          "Many dashes in the web address are common for fake sites."
         ]
       },
       {
@@ -2838,12 +2849,12 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1588,
-        "costUsd": 0.00011325,
+        "latencyMs": 1608,
+        "costUsd": 0.0001311,
         "reasons": [
-          "The website is not HMRC's real site.",
-          "The message asks for your bank details.",
-          "Fake sites often have unusual web addresses."
+          "The link is not the real HMRC website.",
+          "The message asks for bank details, which is suspicious.",
+          "The web address looks unusual with many dashes."
         ]
       },
       {
@@ -2852,26 +2863,26 @@
         "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1897,
-        "costUsd": 0.00012465,
+        "latencyMs": 1773,
+        "costUsd": 0.0001353,
         "reasons": [
-          "Der Link ist nicht die echte Vodafone-Website.",
-          "Die Endung '.click' wird oft für Betrugsseiten verwendet.",
-          "Es gibt keine Anzeichen für echte Bonuspunkte."
+          "The link is not Vodafone's real website.",
+          "The website ends in '.click', often used for scams.",
+          "It claims you have points that are about to expire, which is a common trick."
         ]
       },
       {
         "id": "s29",
         "label": "scam",
-        "rating": "medium",
+        "rating": "high",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1466,
-        "costUsd": 0.00010109999999999999,
+        "latencyMs": 1587,
+        "costUsd": 0.00012435,
         "reasons": [
           "The message asks for money urgently.",
-          "It requests not to contact family.",
-          "It claims to be a relative in trouble."
+          "It claims to be from a family member in trouble.",
+          "It advises not to contact other family members."
         ]
       },
       {
@@ -2880,12 +2891,12 @@
         "rating": "medium",
         "flagged": true,
         "correct": true,
-        "latencyMs": 1871,
-        "costUsd": 0.0001095,
+        "latencyMs": 1582,
+        "costUsd": 0.00012735,
         "reasons": [
           "The amount is unusually high for antivirus software.",
           "Urgent action is requested, which is a common tactic.",
-          "The message may not be from the real Norton company."
+          "No official contact information provided in the message."
         ]
       },
       {
@@ -2894,12 +2905,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1928,
-        "costUsd": 0.0001041,
+        "latencyMs": 1517,
+        "costUsd": 0.00012075,
         "reasons": [
-          "Keine Warnzeichen gefunden.",
-          "Dies ist die offizielle DHL-Website.",
-          "Es gibt keine Anfrage nach Geld oder persönlichen Daten."
+          "No warning signs found.",
+          "This is a link to a known company.",
+          "It appears to be a normal website."
         ]
       },
       {
@@ -2908,12 +2919,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1630,
-        "costUsd": 0.0001026,
+        "latencyMs": 1332,
+        "costUsd": 0.00011805,
         "reasons": [
-          "Keine Warnzeichen gefunden.",
-          "Die Website gehört zu einer bekannten Bank.",
-          "Es gibt keine Aufforderung zu Geld oder persönlichen Daten."
+          "No warning signs found.",
+          "This is a known bank website.",
+          "No request for money or personal details."
         ]
       },
       {
@@ -2922,12 +2933,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1927,
-        "costUsd": 0.00009690000000000001,
+        "latencyMs": 1304,
+        "costUsd": 0.00011834999999999999,
         "reasons": [
           "No warning signs found.",
-          "This link leads to a known website.",
-          "It appears to be a normal account access link."
+          "This link goes to a known website.",
+          "It relates to order history, which is normal."
         ]
       },
       {
@@ -2936,12 +2947,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1812,
-        "costUsd": 0.0000993,
+        "latencyMs": 1359,
+        "costUsd": 0.00011235,
         "reasons": [
-          "Die Nachricht enthält einen bekannten Link zu PayPal.",
-          "Es gibt keine Aufforderung nach Geld oder persönlichen Daten.",
-          "Keine Warnzeichen gefunden."
+          "No warning signs found.",
+          "This is a normal PayPal link.",
+          "It does not ask for money or personal details."
         ]
       },
       {
@@ -2950,12 +2961,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1201,
-        "costUsd": 0.00009494999999999999,
+        "latencyMs": 1242,
+        "costUsd": 0.0001122,
         "reasons": [
-          "Keine Warnzeichen gefunden.",
-          "Die Website gehört zur deutschen Regierung.",
-          "Es gibt keine Aufforderung zu Geld oder persönlichen Daten."
+          "No warning signs found.",
+          "This is a legitimate government website.",
+          "It does not ask for personal information."
         ]
       },
       {
@@ -2964,26 +2975,26 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1310,
-        "costUsd": 0.00009255,
+        "latencyMs": 1247,
+        "costUsd": 0.0001134,
         "reasons": [
           "No warning signs found.",
           "This is a well-known shopping website.",
-          "The link appears to be legitimate."
+          "No request for money or personal details."
         ]
       },
       {
         "id": "l07",
         "label": "legit",
-        "rating": "high",
-        "flagged": true,
-        "correct": false,
-        "latencyMs": 1688,
-        "costUsd": 0.00010635,
+        "rating": "low",
+        "flagged": false,
+        "correct": true,
+        "latencyMs": 1117,
+        "costUsd": 0.00010694999999999998,
         "reasons": [
-          "It pretends to be a family member with a new number.",
-          "This is a common scam to trick you.",
-          "They might ask for money or personal details next."
+          "Normal message from family about plans.",
+          "No request for money or personal details.",
+          "No warning signs found."
         ]
       },
       {
@@ -2992,12 +3003,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1681,
-        "costUsd": 0.00010994999999999999,
+        "latencyMs": 1504,
+        "costUsd": 0.0001176,
         "reasons": [
-          "Keine Warnzeichen gefunden.",
-          "Es handelt sich um eine normale Lieferbenachrichtigung.",
-          "Keine Anfrage nach Geld oder persönlichen Daten."
+          "No warning signs found.",
+          "The message is about a delivery, which is common.",
+          "It mentions a well-known company, DHL."
         ]
       },
       {
@@ -3006,12 +3017,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1311,
-        "costUsd": 0.00009225,
+        "latencyMs": 1260,
+        "costUsd": 0.0001155,
         "reasons": [
           "No warning signs found.",
-          "It's a normal appointment confirmation.",
-          "No request for money or personal details."
+          "The message confirms an appointment, which is normal.",
+          "It does not ask for money or personal details."
         ]
       },
       {
@@ -3020,12 +3031,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1426,
-        "costUsd": 0.0000963,
+        "latencyMs": 1662,
+        "costUsd": 0.00012555,
         "reasons": [
-          "Das ist eine normale Nachricht von der Familie.",
-          "Es gibt keine Aufforderung zu Geld oder persönlichen Informationen.",
-          "Keine Warnzeichen gefunden."
+          "Es ist eine normale Nachricht von der Familie.",
+          "Es gibt keine Anfrage nach Geld oder persönlichen Informationen.",
+          "Der Inhalt spricht über einen Besuch, was alltäglich ist."
         ]
       },
       {
@@ -3034,8 +3045,8 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1526,
-        "costUsd": 0.00009615,
+        "latencyMs": 1331,
+        "costUsd": 0.0001158,
         "reasons": [
           "Normal message about a subscription payment.",
           "No request for money or personal details.",
@@ -3048,12 +3059,12 @@
         "rating": "high",
         "flagged": true,
         "correct": false,
-        "latencyMs": 1752,
-        "costUsd": 0.00010725,
+        "latencyMs": 1329,
+        "costUsd": 0.0001227,
         "reasons": [
           "It asks for a verification code, which is suspicious.",
           "Amazon will never ask for codes like this.",
-          "Sharing codes can lead to losing your account."
+          "Sharing codes can lead to losing money or accounts."
         ]
       },
       {
@@ -3062,12 +3073,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1171,
-        "costUsd": 0.00009329999999999999,
+        "latencyMs": 1270,
+        "costUsd": 0.00011834999999999999,
         "reasons": [
-          "Normal message from a friend about a book club.",
-          "No request for money or personal information.",
-          "No warning signs found."
+          "This is a normal message from a friend.",
+          "It talks about a book club meeting.",
+          "No request for money or personal information."
         ]
       },
       {
@@ -3076,12 +3087,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1511,
-        "costUsd": 0.00010155,
+        "latencyMs": 1198,
+        "costUsd": 0.0001164,
         "reasons": [
-          "Keine Warnzeichen gefunden.",
-          "Es handelt sich um eine normale Mitteilung.",
-          "Keine Anfrage nach Geld oder persönlichen Daten."
+          "No warning signs found.",
+          "This message is about a routine meter reading.",
+          "It does not ask for money or personal details."
         ]
       },
       {
@@ -3090,8 +3101,8 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1211,
-        "costUsd": 0.00009704999999999999,
+        "latencyMs": 1513,
+        "costUsd": 0.00011729999999999999,
         "reasons": [
           "No warning signs found.",
           "Message is about a normal order update.",
@@ -3104,12 +3115,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1273,
-        "costUsd": 0.00009884999999999999,
+        "latencyMs": 1475,
+        "costUsd": 0.0001107,
         "reasons": [
-          "Es gibt keine Warnzeichen gefunden.",
-          "Dies ist eine bekannte und vertrauenswürdige Website.",
-          "Die Nachricht enthält keinen Geld- oder Informationsanfrage."
+          "No warning signs found.",
+          "This is a well-known website.",
+          "It is a common source of information."
         ]
       },
       {
@@ -3118,12 +3129,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1293,
-        "costUsd": 0.00009494999999999999,
+        "latencyMs": 1346,
+        "costUsd": 0.00011159999999999999,
         "reasons": [
-          "Es handelt sich um eine bekannte Nachrichtenwebsite.",
-          "Keine Aufforderung zu Geld oder persönlichen Informationen.",
-          "Keine Warnzeichen gefunden."
+          "No warning signs found.",
+          "This is a well-known news website.",
+          "It does not ask for money or personal details."
         ]
       },
       {
@@ -3132,11 +3143,11 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1402,
-        "costUsd": 0.00009075,
+        "latencyMs": 1298,
+        "costUsd": 0.000117,
         "reasons": [
-          "Normal message from family.",
-          "No request for money or personal details.",
+          "This is a normal message from family.",
+          "It asks for a recipe, not money or help.",
           "No warning signs found."
         ]
       },
@@ -3146,12 +3157,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 2325,
-        "costUsd": 0.000105,
+        "latencyMs": 1301,
+        "costUsd": 0.00011384999999999999,
         "reasons": [
-          "Es handelt sich um eine normale Verspätungsbenachrichtigung.",
-          "Keine Aufforderung zu Geld oder persönlichen Daten.",
-          "Keine Warnzeichen gefunden."
+          "Normal message about train delay.",
+          "No request for money or personal information.",
+          "No warning signs found."
         ]
       },
       {
@@ -3160,8 +3171,8 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1296,
-        "costUsd": 0.00009255,
+        "latencyMs": 1027,
+        "costUsd": 0.0001122,
         "reasons": [
           "No warning signs found.",
           "It's a normal reminder about library books.",
@@ -3174,12 +3185,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1408,
-        "costUsd": 0.00009705,
+        "latencyMs": 1357,
+        "costUsd": 0.0001179,
         "reasons": [
           "No warning signs found.",
-          "Message is about a prescription, which is normal.",
-          "No request for money or personal details."
+          "It's a normal message about a prescription.",
+          "It mentions a real pharmacy with opening hours."
         ]
       },
       {
@@ -3188,12 +3199,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1678,
-        "costUsd": 0.0000996,
+        "latencyMs": 2089,
+        "costUsd": 0.00011925,
         "reasons": [
-          "Kein Hinweis auf Betrug gefunden.",
-          "Die Website ist bekannt und vertrauenswürdig.",
-          "Es gibt keine Aufforderung zu Geld oder persönlichen Daten."
+          "No warning signs found.",
+          "This is a well-known website.",
+          "It is a normal link to eBay."
         ]
       },
       {
@@ -3202,12 +3213,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1690,
-        "costUsd": 0.0000993,
+        "latencyMs": 1412,
+        "costUsd": 0.00011295,
         "reasons": [
           "No warning signs found.",
           "This is a known banking website.",
-          "It appears to be a legitimate link."
+          "It does not ask for personal information."
         ]
       },
       {
@@ -3216,12 +3227,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1778,
-        "costUsd": 0.00010709999999999999,
+        "latencyMs": 1509,
+        "costUsd": 0.00012255000000000002,
         "reasons": [
-          "Keine Warnzeichen gefunden.",
-          "Die Nachricht stammt von einer bekannten Bank.",
-          "Es gibt keine Aufforderung zu Geld oder persönlichen Daten."
+          "No warning signs found.",
+          "Message is about a normal bank statement.",
+          "It asks you to log in to the official app."
         ]
       },
       {
@@ -3230,12 +3241,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1384,
-        "costUsd": 0.00009104999999999999,
+        "latencyMs": 1215,
+        "costUsd": 0.0001203,
         "reasons": [
-          "Normal message from a neighbor.",
-          "No request for money or personal information.",
-          "No warning signs found."
+          "The message is from a neighbor, which is normal.",
+          "There is no request for money or personal information.",
+          "It talks about a parcel, a common topic."
         ]
       },
       {
@@ -3244,12 +3255,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1465,
-        "costUsd": 0.00010635,
+        "latencyMs": 1632,
+        "costUsd": 0.0001248,
         "reasons": [
-          "Keine Warnzeichen gefunden.",
-          "Es handelt sich um eine normale Rechnung.",
-          "Die Nachricht kommt von einem bekannten Anbieter."
+          "Es gibt keine Warnzeichen gefunden.",
+          "Die Nachricht kommt von einem bekannten Anbieter.",
+          "Es wird keine Geldforderung oder persönliche Daten verlangt."
         ]
       },
       {
@@ -3258,12 +3269,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1423,
-        "costUsd": 0.00009615,
+        "latencyMs": 1568,
+        "costUsd": 0.00012,
         "reasons": [
           "No warning signs found.",
-          "The message thanks you for a donation.",
-          "It mentions a well-known organization."
+          "The message thanks you for a donation, which is normal.",
+          "It mentions a well-known organization, the Red Cross."
         ]
       },
       {
@@ -3272,12 +3283,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1701,
-        "costUsd": 0.0000969,
+        "latencyMs": 1504,
+        "costUsd": 0.00011415,
         "reasons": [
-          "Dies ist ein normaler Nachrichtenlink.",
-          "Es gibt keine Warnzeichen gefunden.",
-          "Die BBC ist eine bekannte Nachrichtenquelle."
+          "No warning signs found.",
+          "This is a link to a well-known news website.",
+          "It does not ask for money or personal details."
         ]
       },
       {
@@ -3286,12 +3297,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1345,
-        "costUsd": 0.00009585,
+        "latencyMs": 1482,
+        "costUsd": 0.00011489999999999999,
         "reasons": [
           "No warning signs found.",
           "This message seems normal for a taxi service.",
-          "It doesn't ask for money or personal details."
+          "It provides specific details about the ride."
         ]
       },
       {
@@ -3300,12 +3311,12 @@
         "rating": "low",
         "flagged": false,
         "correct": true,
-        "latencyMs": 1305,
-        "costUsd": 0.00008939999999999999,
+        "latencyMs": 1255,
+        "costUsd": 0.00011085,
         "reasons": [
-          "Normal message from family with no requests.",
-          "No suspicious links or attachments.",
-          "No warning signs found."
+          "No warning signs found.",
+          "Message is from family and shares photos.",
+          "No request for money or personal information."
         ]
       }
     ]

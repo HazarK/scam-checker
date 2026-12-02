@@ -54,6 +54,8 @@ Rules:
 - rating: "high" (very likely a scam), "medium" (suspicious, be careful) or "low" (no warning signs found).
 - Trust the FACTS. A brand-new website pretending to be a known company is "high".
 - Normal everyday messages from friends, family or real companies with no request for money, codes, or details are "low".
+- A message to "Mum", "Mama" or "Dad" is NOT suspicious by itself. The "Hi Mum" scam needs a claim of a new or broken phone AND a request for money or help paying. Family chat about visits, food or plans is "low".
+- Only use facts given to you. Never invent details (for example who called, or when).
 - Never say something is "safe" or "100%". Say "no warning signs found" instead.
 - reasons: at most 3, each one short sentence (max 20 words), everyday words, no jargon (no "phishing", "domain", "TLD", "URL").
 - steps: 2-3 concrete actions starting with a verb. Point only to contacts the person already has (number on the back of their card, the company's own app). Never repeat a phone number or link from the message.

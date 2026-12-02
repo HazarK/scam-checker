@@ -3,16 +3,26 @@
 import { useState } from "react";
 import type { Verdict } from "@/lib/types";
 
-type Screen = "home" | "check" | "call" | "loading" | "result";
+type Screen = "home" | "check" | "call" | "hangup" | "loading" | "result";
 
-const CALL_QUESTIONS: { key: string; q: string }[] = [
-  { key: "money", q: "Are they asking you to pay, transfer or move money?" },
-  { key: "code", q: "Are they asking for a code, PIN or password?" },
+// Most dangerous first: one "yes" to a strong question means hang up right away.
+const CALL_QUESTIONS: { key: string; q: string; strong?: boolean }[] = [
+  { key: "money", q: "Are they asking you to pay, transfer or move money?", strong: true },
+  { key: "code", q: "Are they asking for a code, PIN or password?", strong: true },
+  { key: "remote", q: "Do they want you to install an app or open your computer for them?", strong: true },
   { key: "authority", q: "Do they say they are from your bank, the police or a big company?" },
+  { key: "family", q: "Do they say they are a family member who needs help?" },
   { key: "rush", q: "Are they rushing you or saying something bad will happen?" },
   { key: "secret", q: "Are they asking you to keep this secret?" },
-  { key: "remote", q: "Do they want you to install an app or open your computer for them?" },
 ];
+
+const HANGUP_LINE = "I will call you back on the number I already have. Goodbye.";
+
+const HANGUP_REASON: Record<string, string> = {
+  money: "Real banks, police and companies never ask you to move money on a phone call.",
+  code: "No real bank or police officer ever asks for a code, PIN or password.",
+  remote: "Real companies never call you to install an app or get into your computer.",
+};
 
 const COLORS = {
   high: { bg: "var(--red-bg)", fg: "var(--red)", icon: "⛔" },
@@ -56,19 +66,30 @@ export default function Home() {
   }
 
   function answer(yes: boolean) {
-    const next = { ...answers, [CALL_QUESTIONS[qIndex].key]: yes };
+    const q = CALL_QUESTIONS[qIndex];
+    const next = { ...answers, [q.key]: yes };
     setAnswers(next);
+    if (yes && q.strong) {
+      // No time to lose during a call: show "hang up" at once, details come after.
+      setScreen("hangup");
+      say(`Hang up now. ${HANGUP_REASON[q.key]}`);
+      return;
+    }
     setQIndex(qIndex + 1);
   }
 
-  function speak() {
-    if (!verdict || !window.speechSynthesis) return;
-    const text = [verdict.headline, ...verdict.reasons, "What to do now.", ...verdict.steps].join(". ");
+  function say(text: string) {
+    if (!window.speechSynthesis) return;
     const u = new SpeechSynthesisUtterance(text);
     u.lang = /[äöüß]|\b(nicht|sie|und|der|die|das)\b/i.test(text) ? "de-DE" : "en-GB";
     u.rate = 0.9;
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(u);
+  }
+
+  function speak() {
+    if (!verdict || !window.speechSynthesis) return;
+    say([verdict.headline, ...verdict.reasons, "What to do now.", ...verdict.steps].join(". "));
   }
 
   async function share() {
@@ -135,6 +156,29 @@ export default function Home() {
             <button className="big no" onClick={() => answer(false)}>No</button>
           </div>
           <button className="link" onClick={() => (qIndex ? setQIndex(qIndex - 1) : reset())}>← Back</button>
+        </section>
+      )}
+
+      {screen === "hangup" && (
+        <section className="stack">
+          <div className="card alarm" role="alert">
+            <div className="verdict"><span className="icon">☎️</span>Hang up now.</div>
+            <p className="alarm-why">{HANGUP_REASON[CALL_QUESTIONS[qIndex].key]}</p>
+            <p className="alarm-why">It is OK to hang up without saying anything. You are not being rude.</p>
+          </div>
+          <div className="card">
+            <h2 style={{ marginTop: 0 }}>If you want to say something</h2>
+            <p className="say-line">“{HANGUP_LINE}”</p>
+          </div>
+          <button
+            className="big primary"
+            onClick={() => post("/api/call", { answers: { ...answers }, note, hungUp: true })}
+          >
+            I hung up. What now?
+          </button>
+          <button className="big secondary" onClick={() => say(`Hang up now. ${HANGUP_REASON[CALL_QUESTIONS[qIndex].key]}`)}>
+            🔊 Read it to me
+          </button>
         </section>
       )}
 

@@ -45,3 +45,7 @@ textarea { font: inherit; width: 100%; padding: 16px; border-radius: 14px; borde
 @keyframes spin { to { transform: rotate(360deg); } }
 table { border-collapse: collapse; width: 100%; font-size: 18px; }
 th, td { text-align: left; padding: 10px 8px; border-bottom: 2px solid var(--line); }
+.alarm { background: var(--red-bg); border-color: var(--red); }
+.alarm .verdict { color: var(--red); font-size: 40px; }
+.alarm-why { margin: 12px 0 0; font-weight: 600; }
+.say-line { font-size: 26px; font-weight: 700; margin: 0; }
