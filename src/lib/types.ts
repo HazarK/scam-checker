@@ -10,6 +10,7 @@ export interface Verdict {
   model?: string;
   latencyMs?: number;
   checkedAt?: string;
+  readText?: string; // screenshot checks: the text we read from the picture
 }
 
 export const HEADLINES: Record<Rating, string> = {

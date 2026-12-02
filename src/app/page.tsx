@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { Verdict } from "@/lib/types";
 
 type Screen = "home" | "check" | "call" | "hangup" | "loading" | "result";
@@ -38,6 +38,8 @@ export default function Home() {
   const [note, setNote] = useState("");
   const [verdict, setVerdict] = useState<Verdict | null>(null);
   const [error, setError] = useState("");
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [reading, setReading] = useState(false);
 
   function reset() {
     window.speechSynthesis?.cancel();
@@ -51,6 +53,7 @@ export default function Home() {
   }
 
   async function post(url: string, body: unknown) {
+    setReading(url.includes("image"));
     setScreen("loading");
     setError("");
     try {
@@ -62,6 +65,54 @@ export default function Home() {
     } catch (e) {
       setError((e as Error).message || "Something went wrong. Please try again.");
       setScreen(url.includes("call") ? "call" : "check");
+    }
+  }
+
+  // Shrink the picture in the browser so uploads stay small and fast. Nothing is stored.
+  async function shrink(file: Blob): Promise<string> {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await new Promise<HTMLImageElement>((ok, bad) => {
+        const i = new Image();
+        i.onload = () => ok(i);
+        i.onerror = () => bad(new Error("bad image"));
+        i.src = url;
+      });
+      const scale = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.naturalWidth * scale);
+      c.height = Math.round(img.naturalHeight * scale);
+      const ctx = c.getContext("2d")!;
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      return c.toDataURL("image/jpeg", 0.85);
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  async function checkPicture(file: Blob | null | undefined) {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      setError("Please choose a picture, for example a screenshot.");
+      return;
+    }
+    let image: string;
+    try {
+      image = await shrink(file);
+    } catch {
+      setError("Sorry, we could not open this picture. Please try another one.");
+      return;
+    }
+    await post("/api/check-image", { image });
+  }
+
+  function onPaste(e: React.ClipboardEvent) {
+    const item = Array.from(e.clipboardData.items).find((i) => i.type.startsWith("image/"));
+    if (item) {
+      e.preventDefault();
+      checkPicture(item.getAsFile());
     }
   }
 
@@ -119,7 +170,7 @@ export default function Home() {
           <h1>Not sure if something is a scam?</h1>
           <p className="lead">Check it here first. It's free and takes a few seconds.</p>
           <button className="big primary" onClick={() => setScreen("check")}>
-            📩 Check a message or link
+            📩 Check a message, link or screenshot
           </button>
           <button className="big secondary" onClick={() => setScreen("call")}>
             📞 I'm on a phone call right now
@@ -135,6 +186,7 @@ export default function Home() {
           <textarea
             value={input}
             onChange={(e) => setInput(e.target.value)}
+            onPaste={onPaste}
             placeholder="For example: Your parcel is waiting. Pay €1.99 at ..."
             rows={6}
             autoFocus
@@ -143,6 +195,22 @@ export default function Home() {
           <button className="big primary" disabled={!input.trim()} onClick={() => post("/api/check", { input })}>
             Check it
           </button>
+          <p className="or">or</p>
+          <input
+            ref={fileRef}
+            type="file"
+            accept="image/*"
+            hidden
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              e.target.value = "";
+              checkPicture(f);
+            }}
+          />
+          <button className="big secondary" onClick={() => fileRef.current?.click()}>
+            📷 Check a screenshot or photo
+          </button>
+          <p className="fine">We read the picture, then forget it. We never keep it.</p>
           <button className="link" onClick={reset}>← Back</button>
         </section>
       )}
@@ -198,8 +266,8 @@ export default function Home() {
       {screen === "loading" && (
         <section className="stack center">
           <div className="spinner" aria-hidden />
-          <h1>Checking…</h1>
-          <p className="lead">This takes a few seconds.</p>
+          <h1>{reading ? "Reading your picture…" : "Checking…"}</h1>
+          <p className="lead">{reading ? "This takes about ten seconds." : "This takes a few seconds."}</p>
         </section>
       )}
 
@@ -217,6 +285,12 @@ export default function Home() {
               </>
             )}
           </div>
+          {verdict.readText && (
+            <details className="card read">
+              <summary>What we read from your picture</summary>
+              <p>{verdict.readText}</p>
+            </details>
+          )}
           <div className="card todo">
             <h2>What to do now</h2>
             <ol>{verdict.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
