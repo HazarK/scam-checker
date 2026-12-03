@@ -59,3 +59,4 @@ th, td { text-align: left; padding: 10px 8px; border-bottom: 2px solid var(--lin
 .center-row { display: flex; gap: 16px; align-items: center; font-weight: 700; }
 .spinner.small { width: 40px; height: 40px; border-width: 6px; flex: none; }
 .changed { margin: 0; font-weight: 700; padding: 12px 16px; border-radius: 14px; background: var(--secondary-bg); border: 2px dashed var(--line); }
+.caveat { margin: 0; padding: 12px 16px; border-left: 4px solid var(--muted); background: rgba(127,127,127,0.08); border-radius: 8px; font-size: 19px; line-height: 1.4; }
