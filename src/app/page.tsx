@@ -25,6 +25,8 @@ const HANGUP_REASON: Record<string, string> = {
   remote: "Real companies never call you to install an app or get into your computer.",
 };
 
+const isGerman = (text: string) => /[äöüß]|\b(nicht|sie|und|der|die|das)\b/i.test(text);
+
 const LABEL = { high: "very likely a scam", medium: "be careful", low: "no warning signs" } as const;
 
 const COLORS = {
@@ -222,7 +224,10 @@ export default function Home() {
             📞 I'm on a phone call right now
           </button>
           <LearnHomeLink />
-          <p className="fine">We never keep the messages you paste.</p>
+          <p className="fine">
+            CheckFirst is a prototype and can be wrong. If in doubt, call your bank or someone you trust.
+            <br />We never keep the messages you paste.
+          </p>
         </section>
       )}
 
@@ -338,6 +343,15 @@ export default function Home() {
               </>
             )}
           </div>
+          <p className="caveat" role="note">
+            {isGerman(verdict.headline + " " + verdict.reasons.join(" "))
+              ? verdict.rating === "low"
+                ? "Keine Warnzeichen heißt nicht sicher. CheckFirst ist ein Prototyp und kann sich irren. Im Zweifel rufen Sie Ihre Bank oder eine Vertrauensperson an."
+                : "CheckFirst ist ein Prototyp und kann sich irren. Im Zweifel rufen Sie Ihre Bank oder eine Vertrauensperson an."
+              : verdict.rating === "low"
+                ? "No warning signs does not mean safe. CheckFirst is a prototype and can be wrong. If in doubt, call your bank or someone you trust."
+                : "CheckFirst is a prototype and can be wrong. If in doubt, call your bank or someone you trust."}
+          </p>
           {verdict.questions && verdict.questions.length > 0 && fState === "ask" && (
             <div className="card ask" aria-live="polite">
               <p className="step">Help us be sure · Question {fIndex + 1} of {verdict.questions.length}</p>
@@ -375,7 +389,7 @@ export default function Home() {
           </div>
           <button className="big primary" onClick={reset}>Check something else</button>
           <p className="fine">
-            This is a warning tool, not a guarantee. If in doubt, ask someone you trust.
+            This is a warning tool, not a guarantee.
             {verdict.source === "cache" && " (Recently checked result.)"}
           </p>
         </section>
