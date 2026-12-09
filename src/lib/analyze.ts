@@ -93,7 +93,8 @@ export async function analyzeCall(answers: CallAnswers, note = "", hungUp = fals
     (note.trim() ? `\nWhat the caller said: ${note.trim()}` : "") +
     (hungUp ? "\nThe person has already hung up. Do not tell them to hang up; tell them what to do next. You do not know whether they already shared anything, so do not say they did or did not." : "");
   const v = await withModel(description, signals, false, { mode: "call" }, ai);
-  if (v.rating !== "low" && v.source === "model") {
+  // Applies to rules verdicts too, so someone who already hung up isn't told to hang up.
+  if (v.rating !== "low") {
     const first = hungUp
       ? "Well done for hanging up. If you want to check, call your bank or the company yourself, using the number on your card or their official website."
       : "Hang up now. Then call your bank or the company yourself, using the number on your card or their official website.";
