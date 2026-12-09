@@ -68,9 +68,11 @@ Results on 127 cases (2 Dec 2026; Nebius and OpenAI list prices checked 2 Dec 20
 Run with `NODE_USE_ENV_PROXY=1` behind a proxy.
 
 ## Follow-up questions (unsure results)
-When a check comes out amber, or green but asks for money, the open model picks up to 3 plain yes/no questions
-from a fixed list (`src/lib/followup.ts`): Do you know who sent this? Were you expecting this? Do they ask you to pay? ...
-`/api/refine` checks again with the answers. Safety rules: "yes, they want money (from someone you don't know) or a code"
+When a check comes out amber, or green but asks for money, the small open model (Qwen, about 35% cheaper for this call)
+picks up to 3 plain yes/no questions from a fixed list (`src/lib/followup.ts`): Do you know who sent this? Were you expecting
+this? Do they ask you to pay? ... If it is slow or fails, simple keyword rules pick them instead.
+`/api/refine` checks again with the answers, using the main model, because that step decides the rating.
+Set `FOLLOWUP_PICKER_PROVIDER=nebius-large` to pick questions with the main model again. Safety rules: "yes, they want money (from someone you don't know) or a code"
 and "I never entered a prize draw" always mean red; answers can't turn a message with a hard warning sign green.
 ```
 npx tsx eval/followup.ts [--images]   # 16 'it depends' messages + the 15 demo samples
