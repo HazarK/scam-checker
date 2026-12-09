@@ -7,12 +7,18 @@ import { HEADLINES, type Verdict } from "./types";
 import { pickQuestions, shouldAsk } from "./followup";
 
 const PRIMARY: ProviderId = (process.env.PRIMARY_PROVIDER as ProviderId) || "nebius-large";
+// When the rules alone already say "high", skip the AI call: it saves cost and time, and in the eval every
+// rules-"high" case was a real scam (55 of 55), while the AI sometimes rated one lower. Set to "false" to always ask the AI.
+// German messages still go to the AI, because the rules' reasons and steps are written in English only.
+const SKIP_AI_WHEN_RULES_HIGH = process.env.SKIP_AI_WHEN_RULES_HIGH?.trim().toLowerCase() !== "false";
+export const looksGerman = (text: string) => /[äöüß]|\b(nicht|sie|und|der|die|das|ihr|ihre|bitte)\b/i.test(text);
 
 async function withModel(input: string, signals: Signal[], hasLink: boolean, extra: Parameters<typeof buildUserPrompt>[2], ai = true): Promise<Verdict> {
   const t0 = Date.now();
   const mode = extra?.mode ?? "message";
   const fallback = rulesVerdict(signals, hasLink, mode);
   if (!ai || !isConfigured(PRIMARY)) return { ...fallback, latencyMs: Date.now() - t0 };
+  if (SKIP_AI_WHEN_RULES_HIGH && fallback.rating === "high" && !looksGerman(input)) return { ...fallback, latencyMs: Date.now() - t0 };
   try {
     const r = await callModel(PRIMARY, buildUserPrompt(maskPersonalData(input), signals, extra));
     // Guardrail: hard facts can raise the rating, never lower it.
