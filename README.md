@@ -5,7 +5,7 @@ and get a Low / Medium / High rating, up to 3 plain reasons, and what to do now.
 
 **Try it:** https://scam-checker-log3.vercel.app/
 
-Built solo at on 2 December 2026 's Vercel Hackathon.
+Built solo in one day at the Accel AI Innovate hackathon, 2 December 2026.
 
 ## Limits
 - This is a prototype and it can be wrong. A rating is a prompt to pause and check, not a guarantee.
