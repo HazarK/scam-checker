@@ -20,6 +20,10 @@ Built solo at on 2 December 2026 's Vercel Hackathon.
 1. **Hard checks (no AI)** in `src/lib/signals.ts`: lookalike brands, risky endings, shorteners, IP links,
    domain age (RDAP), page asks for card/password, redirects, scam tactics in the text (EN + DE).
 2. **Open model on Nebius Token Factory** (`src/lib/llm.ts`) weighs text + facts, returns JSON.
+   **Skipped when the rules alone already rate a message "high"** (`src/lib/analyze.ts`): in the eval all 55 such cases were
+   real scams, and the model rated one of them only "medium". On the eval this skips 32 of 127 AI calls and cuts the cost per
+   1,000 checks from $0.215 to $0.158, with no loss in accuracy (simulated from the saved eval results). German messages still
+   go to the model, because the rules' reasons are in English only. Turn off with `SKIP_AI_WHEN_RULES_HIGH=false`.
 3. **Guardrail** (`src/lib/rules.ts` `ratingFloor`): hard facts can raise the rating, never lower it.
    If the model fails, the rules verdict is shown.
 4. **URL database** (`src/lib/db.ts`, Supabase): site address, rating, reasons, last-reviewed date. Cache for 7 days.
