@@ -13,6 +13,7 @@ export interface Verdict {
   readText?: string; // screenshot checks: the text we read from the picture
   questions?: { id: string; text: string }[]; // unsure results: up to 3 yes/no follow-up questions
   before?: Rating; // after follow-up answers: the rating before them
+  limited?: "person" | "daily"; // a cost limit was hit, so this is a rules-only verdict
 }
 
 export const HEADLINES: Record<Rating, string> = {

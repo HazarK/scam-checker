@@ -84,9 +84,9 @@ export function shouldAsk(rating: Rating, input: string): boolean {
   return rating === "medium" || (rating === "low" && ASKS_TO_PAY.test(input));
 }
 
-export async function pickQuestions(input: string, signals: Signal[]): Promise<FollowUpQuestion[]> {
+export async function pickQuestions(input: string, signals: Signal[], ai = true): Promise<FollowUpQuestion[]> {
   let ids: QuestionId[] = [];
-  if (isConfigured(PICKER)) {
+  if (ai && isConfigured(PICKER)) {
     try {
       const r = await callModel(PICKER, buildUserPrompt(maskPersonalData(input), signals), 6000, PICK_PROMPT);
       ids = (r.raw?.questions as unknown[] | undefined ?? []).filter((x): x is QuestionId => QUESTION_IDS.includes(x as QuestionId));
@@ -136,7 +136,7 @@ export function refinedFloor(messageSignals: Signal[], fromAnswers: Signal[]): R
 export async function refineWithAnswers(
   input: string,
   answers: Partial<Record<QuestionId, Answer>>,
-  opts: { network?: boolean; provider?: ProviderId } = {},
+  opts: { network?: boolean; provider?: ProviderId; ai?: boolean } = {},
 ): Promise<Verdict & { before?: Rating }> {
   const t0 = Date.now();
   const report = await collectSignals(input, { network: opts.network });
@@ -152,7 +152,7 @@ export async function refineWithAnswers(
   let v: Verdict;
   const provider = opts.provider || PICKER;
   const fallback = rulesVerdict(signals, hasLink);
-  if (!isConfigured(provider)) v = fallback;
+  if (opts.ai === false || !isConfigured(provider)) v = fallback;
   else {
     try {
       const prompt =

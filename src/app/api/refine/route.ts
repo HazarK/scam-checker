@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { cleanAnswers, refineWithAnswers } from "@/lib/followup";
+import { reserveAi } from "@/lib/limits";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -11,6 +12,7 @@ export async function POST(req: Request) {
   if (!input) return NextResponse.json({ error: "Something went wrong. Please check the message again." }, { status: 400 });
   const answers = cleanAnswers(body.answers);
   const before = ["low", "medium", "high"].includes(body.before) ? body.before : undefined;
-  const v = await refineWithAnswers(input, answers);
-  return NextResponse.json({ ...v, before });
+  const limited = await reserveAi(req, "refine");
+  const v = await refineWithAnswers(input, answers, { ai: !limited });
+  return NextResponse.json({ ...v, before, ...(limited ? { limited } : {}) });
 }
