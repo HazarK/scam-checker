@@ -3,6 +3,19 @@
 Scam checker for older adults. Paste a message or link, or answer 6 yes/no questions during a phone call,
 and get a Low / Medium / High rating, up to 3 plain reasons, and what to do now. Read-aloud and "send to my family" built in.
 
+**Try it:** https://scam-checker-log3.vercel.app/
+
+Built solo at on 2 December 2026 's Vercel Hackathon.
+
+## Limits
+- This is a prototype and it can be wrong. A rating is a prompt to pause and check, not a guarantee.
+- The 127 eval cases were written by hand by the same person who tuned the rules and prompts,
+  so the scores are optimistic. Real messages are messier. Next step: test on real reported
+  scams and real everyday messages.
+- The rules and prompts are public, so a determined scammer could write messages that avoid them.
+- The phone-call helper only knows the person's yes/no answers. It cannot hear the call.
+- English and German only.
+
 ## How it decides
 1. **Hard checks (no AI)** in `src/lib/signals.ts`: lookalike brands, risky endings, shorteners, IP links,
    domain age (RDAP), page asks for card/password, redirects, scam tactics in the text (EN + DE).
