@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { Verdict } from "@/lib/types";
+import { LIMIT_NOTES } from "@/lib/limit-notes";
 import { LearnHomeLink, LessonForVerdict } from "./learn/links";
 
 type Screen = "home" | "check" | "call" | "hangup" | "loading" | "result";
@@ -352,6 +353,11 @@ export default function Home() {
                 ? "No warning signs does not mean safe. CheckFirst is a prototype and can be wrong. If in doubt, call your bank or someone you trust."
                 : "CheckFirst is a prototype and can be wrong. If in doubt, call your bank or someone you trust."}
           </p>
+          {verdict.limited && (
+            <p className="caveat" role="note">
+              {LIMIT_NOTES[verdict.limited][isGerman(verdict.headline + " " + verdict.reasons.join(" ")) ? "de" : "en"]}
+            </p>
+          )}
           {verdict.questions && verdict.questions.length > 0 && fState === "ask" && (
             <div className="card ask" aria-live="polite">
               <p className="step">Help us be sure · Question {fIndex + 1} of {verdict.questions.length}</p>

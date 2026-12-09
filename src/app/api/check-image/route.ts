@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { analyzeMessage } from "@/lib/analyze";
 import { readImage, readingToInput, validImageDataUrl } from "@/lib/vision";
+import { reserveAi } from "@/lib/limits";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -11,6 +12,12 @@ export async function POST(req: Request) {
   const body = await req.json().catch(() => ({}));
   if (!validImageDataUrl(body.image)) {
     return NextResponse.json({ error: "Please choose a picture (a screenshot of the message or website)." }, { status: 400 });
+  }
+  // Reading a picture needs the AI, so there is no rules-only fallback: ask for the text instead.
+  const limited = await reserveAi(req, "image");
+  if (limited) {
+    const why = limited === "daily" ? "Picture checks are paused for today." : "You have done many checks in a short time, so picture checks are paused for an hour.";
+    return NextResponse.json({ error: `${why} Please paste the text of the message instead.`, limited }, { status: 429 });
   }
   let reading;
   try {

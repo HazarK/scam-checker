@@ -8,11 +8,11 @@ import { pickQuestions, shouldAsk } from "./followup";
 
 const PRIMARY: ProviderId = (process.env.PRIMARY_PROVIDER as ProviderId) || "nebius-large";
 
-async function withModel(input: string, signals: Signal[], hasLink: boolean, extra: Parameters<typeof buildUserPrompt>[2]): Promise<Verdict> {
+async function withModel(input: string, signals: Signal[], hasLink: boolean, extra: Parameters<typeof buildUserPrompt>[2], ai = true): Promise<Verdict> {
   const t0 = Date.now();
   const mode = extra?.mode ?? "message";
   const fallback = rulesVerdict(signals, hasLink, mode);
-  if (!isConfigured(PRIMARY)) return { ...fallback, latencyMs: Date.now() - t0 };
+  if (!ai || !isConfigured(PRIMARY)) return { ...fallback, latencyMs: Date.now() - t0 };
   try {
     const r = await callModel(PRIMARY, buildUserPrompt(maskPersonalData(input), signals, extra));
     // Guardrail: hard facts can raise the rating, never lower it.
@@ -34,7 +34,8 @@ async function withModel(input: string, signals: Signal[], hasLink: boolean, ext
   }
 }
 
-export async function analyzeMessage(input: string): Promise<Verdict> {
+// ai = false: rules-only verdict and questions, no model calls (used when a cost limit is hit).
+export async function analyzeMessage(input: string, ai = true): Promise<Verdict> {
   const t0 = Date.now();
   // Look in the URL database first, before the slower live checks.
   const links = extractLinks(input);
@@ -42,7 +43,7 @@ export async function analyzeMessage(input: string): Promise<Verdict> {
   if (onlyLink) {
     const cached = await getCached(links[0].url);
     if (cached) {
-      const questions = cached.rating === "medium" ? await pickQuestions(input, []) : undefined;
+      const questions = cached.rating === "medium" ? await pickQuestions(input, [], ai) : undefined;
       return { ...cached, questions, latencyMs: Date.now() - t0 };
     }
   }
@@ -52,10 +53,11 @@ export async function analyzeMessage(input: string): Promise<Verdict> {
     pageText: report.pageText,
     domainAgeDays: report.domainAgeDays,
     mode: "message",
-  });
-  if (key) await saveVerdict(key.url, key.registered, v);
+  }, ai);
+  // Don't cache a rules-only answer given under a cost limit, or it would be reused for 7 days.
+  if (key && ai) await saveVerdict(key.url, key.registered, v);
   // Unsure? Offer up to 3 yes/no questions that could settle it (not stored in the cache).
-  if (shouldAsk(v.rating, input)) v.questions = await pickQuestions(input, report.signals);
+  if (shouldAsk(v.rating, input)) v.questions = await pickQuestions(input, report.signals, ai);
   return { ...v, checkedAt: new Date().toISOString(), latencyMs: Date.now() - t0 };
 }
 
@@ -79,7 +81,7 @@ const CALL_SIGNALS: Record<keyof CallAnswers, Signal> = {
   family: { id: "call_family", severity: "medium", text: "They say they are a family member in trouble. Scammers often pretend to be a grandchild with a new phone number." },
 };
 
-export async function analyzeCall(answers: CallAnswers, note = "", hungUp = false): Promise<Verdict> {
+export async function analyzeCall(answers: CallAnswers, note = "", hungUp = false, ai = true): Promise<Verdict> {
   const signals: Signal[] = [
     ...(Object.keys(CALL_SIGNALS) as (keyof CallAnswers)[]).filter((k) => answers[k]).map((k) => CALL_SIGNALS[k]),
     ...textSignals(note),
@@ -90,7 +92,7 @@ export async function analyzeCall(answers: CallAnswers, note = "", hungUp = fals
     }\nNothing else is known about this call. Base reasons only on these answers; do not guess how the call started or ended.` +
     (note.trim() ? `\nWhat the caller said: ${note.trim()}` : "") +
     (hungUp ? "\nThe person has already hung up. Do not tell them to hang up; tell them what to do next. You do not know whether they already shared anything, so do not say they did or did not." : "");
-  const v = await withModel(description, signals, false, { mode: "call" });
+  const v = await withModel(description, signals, false, { mode: "call" }, ai);
   if (v.rating !== "low" && v.source === "model") {
     const first = hungUp
       ? "Well done for hanging up. If you want to check, call your bank or the company yourself, using the number on your card or their official website."

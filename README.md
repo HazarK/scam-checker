@@ -32,6 +32,17 @@ npm install && npm run dev
 ```
 Supabase: run `supabase/schema.sql` in the SQL editor once.
 
+## Cost guardrails
+Every AI call costs money, and the site is public, so `src/lib/limits.ts` caps AI use:
+- **Per person:** 30 units an hour (about 15 message checks). People are told apart by a salted hash of their IP address; the address itself is never stored.
+- **Whole site:** 1,000 units a day (about 500 message checks; at the eval's measured $0.22 per 1,000 checks that is roughly $0.10–0.20 a day).
+- Units roughly match AI calls: a message check counts 2, a picture 4, a phone-call check or follow-up answer 1.
+- When a limit is hit, the check still answers with the **rules-only verdict** (92% accurate in the eval, no AI, no cost) and says so. Picture checks need the AI, so they ask the person to paste the text instead.
+
+Change the limits with `AI_LIMIT_PER_PERSON_PER_HOUR` and `AI_DAILY_CAP` (0 turns one off). Counts live in Supabase
+(`usage_counters`, `bump_usage` in `supabase/schema.sql`) so they hold across server instances; without Supabase a per-instance
+counter is used. `/api/health` shows today's usage against the cap.
+
 ## Eval (measurable model advantage)
 `eval/dataset.json`: 127 hand-written cases (70 scam, 57 normal, EN + DE) modelled on common scam patterns, including the 15 demo samples.
 ```
