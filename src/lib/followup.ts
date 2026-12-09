@@ -53,7 +53,11 @@ const ANSWER_FACTS: Partial<Record<QuestionId, Partial<Record<Answer, Signal>>>>
   },
 };
 
-const PICKER: ProviderId = (env("PRIMARY_PROVIDER") as ProviderId) || "nebius-large";
+// Picking up to 3 questions from a fixed list is a simple task, so it uses the cheaper small model by default
+// (Qwen: about half MiniMax's price per token). Set FOLLOWUP_PICKER_PROVIDER=nebius-large to go back.
+// Checking again with the person's answers decides the rating, so it stays on the main model.
+const PICKER: ProviderId = (env("FOLLOWUP_PICKER_PROVIDER") as ProviderId) || "nebius-small";
+const REFINER: ProviderId = (env("PRIMARY_PROVIDER") as ProviderId) || "nebius-large";
 
 const PICK_PROMPT = `You help a scam checker for older adults. A check came out unsure.
 Choose up to 3 questions from the list whose answers would most change whether this is a scam or not.
@@ -150,7 +154,7 @@ export async function refineWithAnswers(
     .join("\n");
 
   let v: Verdict;
-  const provider = opts.provider || PICKER;
+  const provider = opts.provider || REFINER;
   const fallback = rulesVerdict(signals, hasLink);
   if (opts.ai === false || !isConfigured(provider)) v = fallback;
   else {
